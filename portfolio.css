@@ -998,76 +998,152 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 
 }
 
-/* Credential register */
+/* Recognition register */
 .recognition {
-  color: var(--ink);
-  border-top: 1px solid #1a2944;
-  background: radial-gradient(ellipse at 10% 16%, #14284d, #0b1427 38%, #0a101e 80%);
+  --recognition-turn: 360deg;
+  border-block: 1px solid #283b5c;
+  background: radial-gradient(ellipse at 12% 23%, #213767, #111d39 43%, #0a1225 82%);
 }
 .recognition-layout {
   display: grid;
-  grid-template-columns: minmax(230px, .85fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(225px, .8fr) minmax(0, 1.2fr);
   gap: clamp(24px, 8vw, 118px);
 }
-.recognition-summary { align-self: start; }
-.scroll-scenes .recognition-summary { position: sticky; top: calc(var(--sticky-top) + 28px); }
-.recognition-summary h2 { font-size: clamp(42px, 5.2vw, 76px); }
+.recognition-summary { align-self: start; min-width: 0; }
+.scroll-scenes .recognition-summary { position: sticky; top: calc(var(--sticky-top) + 29px); }
+.recognition-heading h2 { font-size: clamp(43px, min(6vw, 10svh), 84px); }
+.recognition-heading h2 em { display: block; }
 .recognition-meter {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(10px, 2vw, 32px);
-  margin-top: 14px;
+  display: grid;
+  justify-items: center;
+  max-width: 340px;
+  margin-top: 22px;
+  padding: 18px 15px 13px;
+  border: 1px solid #466499;
+  border-radius: 12px;
+  background: linear-gradient(146deg, #1f3056, #101c37 79%);
+  box-shadow: 0 18px 47px #04081765;
+}
+.recognition-gauge {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 214px, 34svh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid #7997ce43;
+  border-radius: 50%;
+  background: radial-gradient(circle, #263f74, #121e3c 63%, #1d335a);
+  box-shadow: inset 0 0 0 5px #0d1932;
+}
+.recognition-gauge::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: conic-gradient(#b6d4ff var(--recognition-turn), #45608d var(--recognition-turn));
+  mask-image: radial-gradient(circle closest-side, transparent 92%, #000 94% 98%, transparent 100%);
 }
 .recognition-count {
-  color: #bfd2ff;
-  font: 500 clamp(94px, 14vw, 207px)/.85 var(--heading);
+  position: relative;
+  color: #e3edff;
+  font: 500 clamp(54px, 9vw, 116px)/.85 var(--heading);
   font-variant-numeric: tabular-nums;
   letter-spacing: -.08em;
 }
-.recognition-total { color: #b3c6e8; font: 500 14px/1 var(--mono); white-space: nowrap; }
-.recognition-progress {
-  height: 2px;
-  width: min(100%, 300px);
-  margin-block: 17px 14px;
-  background: #30466c;
+.recognition-tally {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid #3b537c;
 }
-.recognition-progress::before {
-  content: "";
-  display: block;
-  height: 100%;
-  background: #a5c1ff;
-  transform: scaleX(var(--recognition-progress, 1));
-  transform-origin: left;
+.recognition-label, .recognition-total { font: 500 11px/1.35 var(--mono); letter-spacing: .045em; }
+.recognition-label { color: #e0eaff; }
+.recognition-total { color: #b4c9ee; white-space: nowrap; }
+.recognition-content { min-width: 0; }
+.recognition-chapter + .recognition-chapter { margin-top: clamp(45px, 10svh, 106px); }
+.recognition-chapter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  margin-bottom: 13px;
 }
-.credentials { position: relative; margin: 0; padding: 0; list-style: none; }
-.credential {
+.recognition-chapter-head h3 { font-size: clamp(34px, 4.5vw, 68px); line-height: 1; font-weight: 500; letter-spacing: -.04em; }
+.recognition-list { position: relative; margin: 0; padding: 0; list-style: none; }
+.recognition-row { padding-block: 6px; }
+.recognition-card {
   position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: start;
-  gap: clamp(10px, 2vw, 21px);
-  padding-block: clamp(19px, 3.5svh, 34px);
-  border-top: 1px solid #30405d;
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+  border: 1px solid #3a507d;
+  border-radius: 10px;
+  padding: clamp(14px, 2.3vw, 26px);
+  background: linear-gradient(124deg, #1b2c50, #121f39 75%);
+  box-shadow: 0 11px 28px #0408154a;
 }
-.credential h3 { font-size: clamp(21px, 2.5vw, 36px); line-height: 1.05; font-weight: 500; }
-.credential p { margin-top: 6px; color: var(--muted); font-size: 14px; }
-.credential-number, .credential-date { color: #9bb4e1; font: 500 11px/1.4 var(--mono); white-space: nowrap; padding-top: 4px; }
-.credential:last-child { border-bottom: 1px solid #30405d; }
-.scroll-scenes .credential > * {
-  opacity: calc(.22 + var(--credential-progress, 0) * .78);
-  translate: calc((1 - var(--credential-progress, 0)) * 14px) 0;
+.credential-card { grid-template-columns: auto minmax(0, 1fr) auto; }
+.recognition-card h4 { margin: 0; color: #f0f5ff; font: 500 clamp(22px, 2.8vw, 41px)/1.04 var(--heading); }
+.recognition-card h4 + p { margin-top: 6px; color: #c0d2f2; font-size: 14px; }
+.credential-number { align-self: center; color: #a7c1ee; font: 500 11px var(--mono); }
+.credential-seal {
+  width: clamp(25px, 4vw, 43px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #81a8e677;
+  background:
+    radial-gradient(circle, #a9c6fa 0 11%, transparent 12% 31%, #7193c5 33% 36%, transparent 37%),
+    repeating-conic-gradient(#6f8fbe55 0deg 8deg, transparent 8deg 18deg);
+  box-shadow: inset 0 0 0 3px #162643;
 }
-.scroll-scenes .credential::before {
+.achievement-card {
+  min-height: clamp(104px, 17svh, 165px);
+  grid-template-columns: auto minmax(0, 1fr);
+  background: radial-gradient(ellipse at 15% 37%, #284475, #142037 65%);
+}
+.achievement-card .eyebrow { margin-bottom: 6px; color: #c5dbff; }
+.achievement-rank {
+  display: grid;
+  place-items: center;
+  width: clamp(62px, 10vw, 101px);
+  aspect-ratio: 1;
+  padding: 7px;
+  border-radius: 50%;
+  border: 1px solid #9dbdef9b;
+  box-shadow: inset 0 0 0 3px #213961, inset 0 0 0 4px #8eafe27a, 0 0 22px #6898f53e;
+  background: radial-gradient(circle at 35% 25%, #6190cb, #28446f 76%);
+  color: white;
+  font: 500 clamp(10px, 1.5vw, 16px)/1.15 var(--mono);
+  text-align: center;
+}
+.scroll-scenes .recognition-card {
+  opacity: calc(.5 + var(--record-reveal, 0) * .5);
+  transform: perspective(810px)
+    translate3d(calc((1 - var(--record-reveal, 0)) * 11px), calc((1 - var(--record-reveal, 0)) * 16px), 0)
+    rotateX(calc((1 - var(--record-reveal, 0)) * 8deg));
+  transition: border-color .18s, box-shadow .18s;
+}
+.scroll-scenes .recognition-card::after {
   content: "";
   position: absolute;
-  top: -1px;
-  inset-inline: 0;
+  pointer-events: none;
+  inset: 0 10px auto;
   height: 1px;
-  background: #8cabee;
-  transform: scaleX(var(--credential-progress, 0));
+  background: #a0c8ff;
+  transform: scaleX(var(--record-reveal, 0));
   transform-origin: left;
 }
-.scroll-scenes .credential-current h3 { color: #bfdaff; }
+.scroll-scenes .recognition-current .recognition-card {
+  border-color: #83aef0;
+  box-shadow: 0 0 24px #447bc341, inset 0 1px 0 #b9d7ff28;
+}
 
 /* Closing scene */
 .closing {
@@ -1181,18 +1257,30 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 .contact-links a:hover, .contact-links a:focus-visible { color: white; }
 @media (max-width: 760px) {
   .recognition-layout { display: block; }
+  .recognition-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 9px 13px;
+    padding-block: 12px;
+    margin-bottom: 13px;
+  }
   .scroll-scenes .recognition-summary {
     z-index: 1;
     top: var(--sticky-top);
-    padding-block: 12px;
-    background: #0c1528;
-    box-shadow: -20px 0 #0c1528, 20px 0 #0c1528;
+    background: #121e3a;
+    box-shadow: -20px 0 #121e3a, 20px 0 #121e3a;
+    border-bottom: 1px solid #304c7f;
   }
-  .recognition-meter { margin-top: 9px; }
-  .recognition-count { font-size: 75px; }
-  .recognition-progress { margin-block: 10px 5px; }
-  .credential { grid-template-columns: auto 1fr; padding-block: 19px; gap: 5px 14px; }
-  .credential-date { grid-column: 2; padding-top: 0; }
+  .recognition-heading h2 { font-size: clamp(28px, 7.8vw, 54px); }
+  .recognition-meter { margin-top: 0; padding: 7px; }
+  .recognition-gauge { width: clamp(47px, 15svh, 80px); }
+  .recognition-count { font-size: clamp(27px, 7svh, 52px); }
+  .recognition-tally { margin-top: 6px; padding-top: 5px; gap: 3px; }
+  .recognition-label, .recognition-total { font-size: 9px; }
+  .recognition-card { padding: 12px 10px; }
+  .recognition-card h4 + p { font-size: 13px; }
+  .recognition-chapter-head .text-link { font-size: 12px; }
   .closing .contact-inner {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
@@ -1323,8 +1411,9 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   .journey-heading h2 { font-size: clamp(27px, 8svh, 40px); }
   .journey-dial { width: clamp(44px, 18svh, 83px); }
   .journey-year { font-size: clamp(23px, 6svh, 34px); }
-  .scroll-scenes .recognition-count { font-size: clamp(49px, 16svh, 78px); }
-  .scroll-scenes .recognition-summary h2 { font-size: clamp(37px, 11svh, 55px); }
+  .recognition-count { font-size: clamp(26px, 8svh, 45px); }
+  .recognition-heading h2 { font-size: clamp(27px, 8svh, 48px); }
+  .recognition-gauge { width: clamp(43px, 14svh, 70px); }
   .closing .contact-inner {
     grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
     gap: 20px;
@@ -1445,27 +1534,15 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 .viewer-demo, .project-demo { margin-top: 13px; }
 .viewer-demo[hidden] { display: none; }
 .toolkit-copy > .text-link { margin-top: 8px; }
-.achievement-section { padding-top: 6px; }
-.achievement-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 27px;
-}
-.achievement-grid article { padding: 17px; background: #14213a; border: 1px solid #30476f; border-radius: 8px; }
-.achievement-grid h3 { margin-top: 5px; font-size: clamp(24px, 3vw, 37px); line-height: 1.08; font-weight: 500; }
-.achievement-grid p:not(.eyebrow) { margin-top: 8px; color: var(--muted); font-size: 14px; }
 @media (max-width: 900px) {
   .reel-chapter-number { display: inline; }
   .reel-chapter-label { display: none; }
   .reel-controls .reel-chapters button { padding-inline: 6px; }
-  .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
   .reel-controls { gap: 6px; }
   .scroll-scenes .skill-objects.is-interactive li { width: clamp(55px, 16vw, 75px); font-size: clamp(9px, 2.65vw, 13px); }
   .scroll-scenes .toolkit-stage { padding-block: 17px 19px; }
-  .achievement-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-height: 510px) {
   .scroll-scenes .reel-chapters { display: none; }

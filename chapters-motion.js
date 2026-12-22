@@ -250,33 +250,80 @@ export function mountJourney(section) {
 }
 
 export function mountRecognition(section) {
-  const list = section.querySelector('.credentials');
-  const rows = [...list.children];
+  const chapters = [...section.querySelectorAll('.recognition-chapter')].map((chapter) => {
+    const list = chapter.querySelector('.recognition-list');
+    const rows = [...list.children];
+    return {
+      list,
+      rows,
+      label: chapter.dataset.label,
+      progress: rows.map(() => -1),
+    };
+  });
   const count = section.querySelector('.recognition-count');
-  const rowProgress = rows.map(() => -1);
-  let current = -1;
+  const total = section.querySelector('.recognition-total');
+  const label = section.querySelector('.recognition-label');
+  const allRows = chapters.reduce((sum, chapter) => sum + chapter.rows.length, 0);
+  const pad = (number) => String(number).padStart(2, '0');
+  let activeRow;
+  let previousTurn;
 
   return (motion = true) => {
-    const top = list.getBoundingClientRect().top;
-    const revealLine = window.innerHeight * .78;
-    let revealed = 0;
+    const line = window.innerHeight * .73;
+    let active = { label: 'Certificates & awards', count: allRows, total: allRows, turn: 360 };
+    let highlighted;
 
-    rows.forEach((row, index) => {
-      const distance = revealLine - top - row.offsetTop;
-      const amount = motion ? limit(distance / Math.min(58, row.offsetHeight * .68)) : 1;
-      if (amount !== rowProgress[index]) {
-        rowProgress[index] = amount;
-        row.style.setProperty('--credential-progress', amount);
+    if (motion) {
+      active = { label: chapters[0].label, count: 0, total: chapters[0].rows.length, turn: 0 };
+      for (const chapter of chapters) {
+        const top = chapter.list.getBoundingClientRect().top;
+        let revealed = 0;
+        let progress = 0;
+
+        chapter.rows.forEach((row, index) => {
+          const distance = line - top - row.offsetTop;
+          const amount = Number(limit(distance / Math.min(68, row.offsetHeight * .75)).toFixed(3));
+          if (amount !== chapter.progress[index]) {
+            chapter.progress[index] = amount;
+            row.style.setProperty('--record-reveal', amount);
+          }
+          progress += amount;
+          if (amount >= .65) revealed++;
+        });
+
+        if (progress > 0) {
+          active = { label: chapter.label, count: revealed, total: chapter.rows.length, turn: progress / chapter.rows.length * 360 };
+          highlighted = chapter.rows[revealed - 1];
+        }
       }
-      if (amount >= .66) revealed++;
-    });
+    }
 
-    if (revealed === current) return;
-    rows[current - 1]?.classList.remove('credential-current');
-    current = revealed;
-    if (motion) rows[current - 1]?.classList.add('credential-current');
-    count.textContent = String(current).padStart(2, '0');
-    section.style.setProperty('--recognition-progress', current / rows.length);
+    if (highlighted !== activeRow) {
+      activeRow?.classList.remove('recognition-current');
+      highlighted?.classList.add('recognition-current');
+      activeRow = highlighted;
+    }
+
+    const turn = active.turn.toFixed(1);
+    if (turn !== previousTurn) {
+      section.style.setProperty('--recognition-turn', turn + 'deg');
+      previousTurn = turn;
+    }
+
+    const number = pad(active.count);
+    if (total.textContent !== '/ ' + pad(active.total)) total.textContent = '/ ' + pad(active.total);
+    if (label.textContent !== active.label) label.textContent = active.label;
+    if (count.textContent !== number || !motion) {
+      count.textContent = number;
+      count.getAnimations().forEach((animation) => animation.cancel());
+      const bounds = section.getBoundingClientRect();
+      if (motion && bounds.top < window.innerHeight && bounds.bottom > 0) {
+        count.animate([
+          { transform: 'translateY(6px)', opacity: .58 },
+          { transform: 'translateY(0)', opacity: 1 },
+        ], { duration: 150, easing: 'ease-out' });
+      }
+    }
   };
 }
 
