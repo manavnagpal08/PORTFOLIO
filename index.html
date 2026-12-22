@@ -168,16 +168,23 @@
 
     <section class="stack-section" id="skills" aria-labelledby="stack-title">
       <div class="section shell toolkit-stage">
-        <p class="eyebrow"><span class="signal"></span> Toolkit</p>
-        <h2 id="stack-title">Tools I <em>build with.</em></h2>
-        <p class="toolkit-hint">Scroll to drop the tools. Drag a sphere to move it.</p>
+        <div class="toolkit-copy">
+          <p class="eyebrow"><span class="signal"></span> Skills</p>
+          <h2 id="stack-title">Tools I <em>build with.</em></h2>
+          <ul class="toolkit-legend" aria-label="Skill categories">
+            <li data-skill="language">Languages</li>
+            <li data-skill="ml">Machine learning</li>
+            <li data-skill="app">App framework</li>
+          </ul>
+          <p class="toolkit-hint">Scroll to drop the tools, then drag a sphere.</p>
+        </div>
         <ul class="skill-objects" aria-label="Technologies I use">
-          <li>Python</li>
-          <li>JavaScript</li>
-          <li>SQL</li>
-          <li>scikit-learn</li>
-          <li>TensorFlow</li>
-          <li>Streamlit</li>
+          <li data-skill="language" aria-label="Python, language">Python</li>
+          <li data-skill="language" aria-label="JavaScript, language">JavaScript</li>
+          <li data-skill="language" aria-label="SQL, language">SQL</li>
+          <li data-skill="ml" aria-label="scikit-learn, machine learning">scikit-learn</li>
+          <li data-skill="ml" aria-label="TensorFlow, machine learning">TensorFlow</li>
+          <li data-skill="app" aria-label="Streamlit, app framework">Streamlit</li>
         </ul>
       </div>
     </section>
@@ -300,17 +307,25 @@
         <div class="closing-horizon"></div>
       </div>
       <div class="shell contact-inner">
-        <p class="eyebrow"><span class="signal"></span> Contact</p>
-        <h2 id="contact-title">Let’s build <em>something.</em></h2>
-        <div class="actions contact-actions">
-          <a class="button primary contact-email" href="mailto:manav.nagpal2005@gmail.com">manav.nagpal2005@gmail.com <span aria-hidden="true">↗</span></a>
-          <button class="button secondary contact-copy" type="button" hidden>Copy email</button>
+        <div class="closing-copy">
+          <p class="eyebrow"><span class="signal"></span> Contact</p>
+          <h2 id="contact-title">Let’s build <em>something.</em></h2>
         </div>
-        <p class="contact-status" role="status"></p>
-        <div class="contact-links">
-          <a href="https://github.com/manavnagpal08">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/manav-nagpal-83b935209/">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="contact.html">Contact form <span aria-hidden="true">↗</span></a>
+        <div class="contact-panel">
+          <div class="contact-address">
+            <p class="eyebrow">Email</p>
+            <a class="contact-email" href="mailto:manav.nagpal2005@gmail.com">manav.nagpal2005@gmail.com</a>
+            <div class="contact-actions">
+              <a class="button primary" href="mailto:manav.nagpal2005@gmail.com">Send email <span aria-hidden="true">↗</span></a>
+              <button class="button secondary contact-copy" type="button" hidden>Copy email</button>
+            </div>
+            <p class="contact-status" role="status"></p>
+          </div>
+          <div class="contact-links">
+            <a href="https://github.com/manavnagpal08">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/manav-nagpal-83b935209/">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="contact.html">Contact form <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>

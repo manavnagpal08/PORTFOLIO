@@ -1,4 +1,4 @@
-const frameCount = 215;
+const frameCount = 169;
 const timeStep = 1 / 60;
 const limit = (value) => Math.min(1, Math.max(0, value));
 
@@ -45,13 +45,21 @@ function bouncePair(a, b) {
 function simulateDrop(radii, width, height) {
   const positions = new Float32Array(frameCount * radii.length * 2);
   const gravity = Math.max(1000, height * 5.2);
-  const balls = radii.map((radius, index) => ({
-    radius,
-    x: width * (.13 + .74 * (index + .5) / radii.length),
-    y: -radius * .84 - index * Math.min(36, height * .13),
-    vx: (index % 2 === 0 ? 1 : -1) * (32 + index * 5),
-    vy: 0,
-  }));
+  const spacing = Math.max(...radii) * 2 + 6;
+  const columns = Math.max(1, Math.min(radii.length, Math.floor(width / spacing)));
+  const lastRow = Math.floor((radii.length - 1) / columns);
+  const balls = radii.map((radius, index) => {
+    const row = Math.floor(index / columns);
+    const column = index % columns;
+    return {
+      radius,
+      x: width * (column + .5) / columns,
+      y: Math.min(height - radius, radius + 8 + row * spacing),
+      startFrame: (lastRow - row) * 10 + column * 2,
+      vx: (index % 2 === 0 ? 1 : -1) * (32 + index * 5),
+      vy: 0,
+    };
+  });
 
   // Sample a fixed-step simulation so the same scroll position always gives the same frame.
   for (let frame = 0; frame < frameCount; frame++) {
@@ -59,6 +67,7 @@ function simulateDrop(radii, width, height) {
       const slot = (frame * balls.length + index) * 2;
       positions[slot] = ball.x - ball.radius;
       positions[slot + 1] = ball.y - ball.radius;
+      if (frame < ball.startFrame) return;
       ball.vy += gravity * timeStep;
       ball.x += ball.vx * timeStep;
       ball.y += ball.vy * timeStep;
@@ -102,7 +111,7 @@ export function mountToolkit(tray, requestUpdate) {
   return (progress) => {
     if (!positions) measure();
     if (!positions) return;
-    const playhead = limit(progress / .83) * (frameCount - 1);
+    const playhead = limit(progress / .77) * (frameCount - 1);
     if (previousFrame === playhead) return;
     previousFrame = playhead;
     const frame = Math.floor(playhead);
@@ -211,7 +220,7 @@ export function mountClosing(section) {
   return (motion = true) => {
     const viewport = window.innerHeight;
     const top = section.getBoundingClientRect().top;
-    const next = motion ? limit((viewport - top) / (viewport * .78)) : 1;
+    const next = motion ? limit((viewport * .86 - top) / (viewport * .32)) : 1;
     if (next === progress) return;
     progress = next;
     section.style.setProperty('--closing-progress', progress);
