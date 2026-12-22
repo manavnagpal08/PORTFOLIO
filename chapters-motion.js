@@ -331,7 +331,13 @@ export function mountClosing(section) {
   const email = section.querySelector('.contact-email');
   const copy = section.querySelector('.contact-copy');
   const status = section.querySelector('.contact-status');
+  const links = [...section.querySelectorAll('.contact-links li')];
   let progress = -1;
+
+  function reveal(value, start, end) {
+    const phase = limit((value - start) / (end - start));
+    return (phase * phase * (3 - 2 * phase)).toFixed(3);
+  }
 
   if (navigator.clipboard?.writeText) {
     copy.hidden = false;
@@ -348,9 +354,16 @@ export function mountClosing(section) {
   return (motion = true) => {
     const viewport = window.innerHeight;
     const top = section.getBoundingClientRect().top;
-    const next = motion ? limit((viewport * .86 - top) / (viewport * .32)) : 1;
+    const travel = Math.min(viewport * .81, section.offsetHeight * .92);
+    const next = motion ? limit((viewport * .95 - top) / Math.max(1, travel)) : 1;
     if (next === progress) return;
     progress = next;
-    section.style.setProperty('--closing-progress', progress);
+    section.style.setProperty('--closing-progress', progress.toFixed(3));
+    section.style.setProperty('--closing-heading', reveal(progress, .04, .44));
+    section.style.setProperty('--closing-email', reveal(progress, .25, .66));
+    links.forEach((link, index) => {
+      const start = .57 + index * .10;
+      link.style.setProperty('--closing-link', reveal(progress, start, start + .22));
+    });
   };
 }

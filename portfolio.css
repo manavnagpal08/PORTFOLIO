@@ -1150,111 +1150,140 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   position: relative;
   isolation: isolate;
   overflow: clip;
-  color: var(--ink);
-  background: radial-gradient(ellipse at 50% 115%, #132850, #080e1b 62%, #080b13);
+  border-top: 1px solid #304979;
+  background: radial-gradient(ellipse at 66% 110%, #214983, #0e1930 55%, #090f20 84%);
 }
 .closing .contact-inner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
   align-items: center;
-  gap: clamp(22px, 6vw, 88px);
-  min-height: min(680px, calc(100svh - var(--sticky-top, 72px)));
-  padding-block: clamp(45px, 10svh, 100px);
+  gap: clamp(20px, 6vw, 83px);
+  min-height: min(710px, calc(100svh - var(--sticky-top, 72px)));
+  padding-block: clamp(38px, 8svh, 88px);
   text-align: left;
 }
 .closing-copy .eyebrow { justify-content: start; }
-.closing .contact-inner h2 { font-size: clamp(65px, 8vw, 124px); max-width: 11ch; }
-.scroll-scenes .closing h2 {
-  translate: 0 calc((1 - var(--closing-progress, 1)) * 22px);
-  opacity: calc(.78 + var(--closing-progress, 1) * .22);
-}
+.closing .contact-inner h2 { font-size: clamp(63px, 8vw, 120px); max-width: 11ch; }
 .closing .contact-inner h2 em {
   display: block;
-  color: #b6cfff;
-  text-shadow: 0 0 38px #5883d24d;
+  color: #c1d6ff;
+  text-shadow: 0 0 45px #6199ff60;
+}
+.scroll-scenes .closing-copy {
+  opacity: calc(.32 + var(--closing-heading, 0) * .68);
+  translate: 0 calc((1 - var(--closing-heading, 0)) * 36px);
 }
 .contact-panel {
-  border: 1px solid #3a5079;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #182743, #0f192a 75%);
-  box-shadow: 0 20px 80px #03081075;
+  min-width: 0;
+  border: 1px solid #506c9c;
+  border-radius: 15px;
+  background: linear-gradient(140deg, #23365b, #101b30 77%);
+  box-shadow: 0 22px 80px #03061099, inset 0 1px 0 #aec9ff30;
 }
 .scroll-scenes .contact-panel {
-  translate: 0 calc((1 - var(--closing-progress, 1)) * 14px);
+  opacity: calc(.24 + var(--closing-email, 0) * .76);
+  transform: perspective(950px) translateY(calc((1 - var(--closing-email, 0)) * 36px))
+    rotateX(calc((1 - var(--closing-email, 0)) * 10deg));
 }
-.contact-address, .contact-links { padding: clamp(15px, 3vw, 28px); }
+.scroll-scenes .contact-panel:focus-within { opacity: 1; transform: none; }
+.contact-address { padding: clamp(15px, 3vw, 29px); }
 .contact-address .eyebrow { justify-content: start; }
 .contact-email {
   display: inline-block;
   margin-top: 7px;
-  color: #ecf2ff;
+  color: #f1f6ff;
   font: 600 clamp(15px, 1.8vw, 24px)/1.3 "DM Sans", sans-serif;
   overflow-wrap: anywhere;
   user-select: text;
 }
+.contact-email span { margin-left: 4px; color: #b5ceff; font-size: .68em; }
 .contact-email:hover, .contact-email:focus-visible { color: var(--blue); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.contact-actions .primary { border-color: #c3d6ff; }
+.contact-copy { color: var(--ink); font: 600 14px "DM Sans", sans-serif; cursor: pointer; }
+.contact-copy[hidden] { display: none; }
+.contact-status { min-height: 1.6em; margin-block: 5px -8px; font-size: 13px; color: #d0dfff; }
+.contact-links { list-style: none; margin: 0; padding: 0; }
+.contact-links li { border-top: 1px solid #3d5277; }
+.scroll-scenes .contact-links li {
+  opacity: calc(.16 + var(--closing-link, 0) * .84);
+  translate: calc((1 - var(--closing-link, 0)) * -12px) 0;
+}
+.scroll-scenes .contact-links li:focus-within { opacity: 1; translate: none; }
+.contact-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 7px clamp(15px, 3vw, 29px);
+  color: #dce8ff;
+  font: 600 14px/1.35 "DM Sans", sans-serif;
+  transition: background .2s, color .2s;
+}
+.contact-links li:last-child a { border-radius: 0 0 14px 14px; }
+.contact-links a span { color: #a5c2ff; font: 500 13px var(--mono); transition: translate .2s; }
+.contact-links a:hover, .contact-links a:focus-visible { background: #7faeff1f; color: white; }
+.contact-links a:hover span { translate: 2px -2px; }
+.contact-links a:focus-visible { outline-offset: -3px; }
+
 .closing-scene {
+  --closing-light: var(--closing-progress, 1);
   position: absolute;
   inset: 0;
   overflow: clip;
   z-index: -1;
   pointer-events: none;
-  --closing-light: var(--closing-progress, 1);
 }
 .closing-halo {
   position: absolute;
-  inset: 0 -15% -15%;
-  background: conic-gradient(from 209deg at 50% 80%, transparent 22%, #477fe644 26%, transparent 33%, #3559a05c 38%, transparent 46%, #5e9fff4c 51%, transparent 60%);
-  mask-image: radial-gradient(ellipse at center 65%, #000 4%, transparent 70%);
-  scale: calc(.7 + var(--closing-light) * .3);
-  opacity: calc(.26 + var(--closing-light) * .74);
+  inset: 0 -15% -13%;
+  background: conic-gradient(from 185deg at 62% 78%, transparent 17%, #3766c447 24%, transparent 38%, #4e86da66 47%, transparent 55%, #82b4ff41 63%, transparent 71%);
+  mask-image: radial-gradient(ellipse at 58% 61%, #000 11%, transparent 69%);
+  scale: calc(.67 + var(--closing-light) * .33);
+  opacity: calc(.14 + var(--closing-light) * .86);
 }
 .closing-ring {
   position: absolute;
-  inset: 14% 12% 20%;
-  border: 1px solid #8fb3ff40;
+  inset: 15% 7% 18%;
+  border: 1px solid #9dbaff61;
   border-radius: 50%;
-  rotate: calc(-12deg + var(--closing-light) * 7deg);
-  scale: calc(.75 + var(--closing-light) * .25);
-  box-shadow: 0 0 22px #5081dd21, inset 0 0 38px #80a9fa18;
+  rotate: calc(-24deg + var(--closing-light) * 14deg);
+  scale: calc(.68 + var(--closing-light) * .32);
+  opacity: calc(.28 + var(--closing-light) * .64);
+  box-shadow: 0 0 30px #5d90ee34, inset 0 0 46px #8eb5ff31;
 }
 .closing-ring::before, .closing-ring::after {
   content: "";
   position: absolute;
-  inset: -14px;
-  border: 1px solid #7296df36;
+  border: 1px solid #86b2ff43;
   border-radius: inherit;
 }
-.closing-ring::after { inset: 14px; border-style: dashed; }
+.closing-ring::before { inset: -17px; }
+.closing-ring::after { inset: 15px; border-style: dashed; }
 .closing-horizon {
   position: absolute;
-  inset: auto -10% -17% 0;
-  height: 54%;
+  inset: auto -12% -18%;
+  height: 55%;
   background:
-    linear-gradient(90deg, #79a1ef41 1px, transparent 1px),
-    linear-gradient(#79a1ef31 1px, transparent 1px);
-  background-size: 54px 48px;
-  transform: perspective(480px) rotateX(60deg) translateY(calc((1 - var(--closing-light)) * 75px));
-  mask-image: radial-gradient(ellipse at center, #000, transparent 65%);
-  opacity: calc(.25 + var(--closing-light) * .58);
+    linear-gradient(90deg, #93b9ff50 1px, transparent 1px),
+    linear-gradient(#93b9ff4a 1px, transparent 1px);
+  background-size: 56px 46px;
+  transform: perspective(480px) rotateX(62deg) translateY(calc((1 - var(--closing-light)) * 92px));
+  mask-image: radial-gradient(ellipse at center, #000 2%, transparent 68%);
+  opacity: calc(.2 + var(--closing-light) * .68);
 }
-.contact-copy { color: var(--ink); font: 600 14px "DM Sans", sans-serif; cursor: pointer; }
-.contact-copy[hidden] { display: none; }
-.contact-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.contact-status { min-height: 1.6em; margin-block: 6px -7px; font-size: 13px; color: #c0d4fc; }
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 21px;
-  padding-block: 8px;
-  border-top: 1px solid #314466;
-  color: #c0d0ef;
-  font: 500 12px/1.4 var(--mono);
+.closing-glint {
+  position: absolute;
+  inset: auto 0 2px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 10%, #b8d9ff 55%, transparent 90%);
+  transform: scaleX(var(--closing-light));
+  opacity: calc(var(--closing-light) * .63);
+  box-shadow: 0 0 20px #7cafff;
 }
-.contact-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
-.contact-links a:hover, .contact-links a:focus-visible { color: white; }
+
 @media (max-width: 760px) {
   .recognition-layout { display: block; }
   .recognition-summary {
@@ -1287,8 +1316,8 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
     min-height: max(0px, calc(100svh - var(--sticky-top, 64px) - 66px));
   }
   .closing .contact-inner h2 { font-size: clamp(54px, 12vw, 88px); }
-  .closing-ring { inset: 15% -22% 20%; }
-  .closing .contact-inner { padding-block: 52px 65px; }
+  .closing-ring { inset: 14% -32% 17%; }
+  .closing .contact-inner { padding-block: 32px 39px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .closing-scene { --closing-light: 1; }
