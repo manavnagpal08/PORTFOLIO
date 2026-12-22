@@ -188,40 +188,63 @@ export function mountToolkit(tray, requestUpdate, reducedMotion) {
 }
 
 export function mountJourney(section) {
-  const milestones = [...section.querySelectorAll('.milestones li')];
+  const timeline = section.querySelector('.milestones');
+  const milestones = [...timeline.children];
+  const panel = section.querySelector('.journey-display');
   const display = section.querySelector('.journey-year');
+  const readout = section.querySelector('.journey-readout');
   const caption = section.querySelector('.journey-caption');
+  const count = section.querySelector('.journey-count');
+  const compact = matchMedia('(max-width: 760px)');
+  const cardOffsets = milestones.map(() => null);
   let current = -1;
 
   return (motion = true) => {
     const viewport = window.innerHeight;
-    const line = viewport * .65;
-    const stops = milestones.map((milestone) => {
-      const title = milestone.querySelector('h3').getBoundingClientRect();
-      return title.top + title.height / 2;
-    });
+    const line = compact.matches
+      ? Math.max(viewport * .54, Math.min(viewport * .75, panel.getBoundingClientRect().bottom + 56))
+      : viewport * .55;
+    const bounds = timeline.getBoundingClientRect();
+    const axis = line - bounds.top;
+    const stops = milestones.map((milestone) => milestone.offsetTop + milestone.offsetHeight / 2);
 
     let progress = 0;
     for (let index = 1; index < stops.length; index++) {
-      progress += limit((line - stops[index - 1]) / Math.max(1, stops[index] - stops[index - 1]));
+      progress += limit((axis - stops[index - 1]) / (stops[index] - stops[index - 1]));
     }
-    const next = motion ? Math.round(progress) : 0;
-    section.style.setProperty('--journey-angle', (progress / (stops.length - 1)) * 270 + 'deg');
-    if (motion && next === current && milestones[next].hasAttribute('aria-current')) return;
 
+    if (motion) {
+      section.style.setProperty('--journey-angle', (progress / (stops.length - 1)) * 270 + 'deg');
+      timeline.style.setProperty('--rail-start', stops[0] + 'px');
+      timeline.style.setProperty('--rail-end', Math.max(0, bounds.height - stops.at(-1)) + 'px');
+      timeline.style.setProperty('--rail-progress', limit((axis - stops[0]) / (stops.at(-1) - stops[0])));
+      milestones.forEach((milestone, index) => {
+        const offset = Math.max(-1, Math.min(1, (stops[index] - axis) / (viewport * .4))).toFixed(3);
+        if (offset === cardOffsets[index]) return;
+        cardOffsets[index] = offset;
+        milestone.style.setProperty('--card-offset', offset);
+        milestone.style.setProperty('--card-distance', Math.abs(offset));
+      });
+    }
+
+    const next = motion ? Math.round(progress) : 0;
+    if (motion && next === current && milestones[next].hasAttribute('aria-current')) return;
+    milestones[current]?.removeAttribute('aria-current');
     current = next;
-    milestones.forEach((milestone, index) => {
-      if (motion && index === next) milestone.setAttribute('aria-current', 'step');
-      else milestone.removeAttribute('aria-current');
-    });
+    if (motion) milestones[next].setAttribute('aria-current', 'step');
     display.textContent = milestones[next].dataset.dial;
     caption.textContent = milestones[next].dataset.caption;
-    if (motion && section.getBoundingClientRect().top < viewport && section.getBoundingClientRect().bottom > 0) {
-      display.getAnimations().forEach((animation) => animation.cancel());
-      display.animate([
-        { opacity: .2, transform: 'translateY(10px)' },
-        { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 240, easing: 'ease-out' });
+    count.textContent = [next + 1, milestones.length].map((value) => String(value).padStart(2, '0')).join(' / ');
+
+    const sectionBounds = section.getBoundingClientRect();
+    for (const element of [display, readout]) {
+      element.getAnimations().forEach((animation) => animation.cancel());
+      if (motion && sectionBounds.top < viewport && sectionBounds.bottom > 0) {
+        element.animate([
+          { opacity: .55, transform: 'translateY(7px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ], { duration: 180, easing: 'ease-out' });
+      }
     }
   };
 }
