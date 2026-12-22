@@ -10,6 +10,7 @@ export function mountProjectViewer(projects) {
   const stack = viewer.querySelector('.viewer-stack');
   const workflow = viewer.querySelector('.viewer-workflow');
   const content = viewer.querySelector('.viewer-content');
+  const demo = viewer.querySelector('.viewer-demo');
   const art = viewer.querySelector('.viewer-art');
   const previous = viewer.querySelector('.viewer-previous');
   const next = viewer.querySelector('.viewer-next');
@@ -36,6 +37,10 @@ export function mountProjectViewer(projects) {
     workflow.replaceChildren(...Array.from(project.querySelectorAll('.project-workflow li'), (step) => step.cloneNode(true)));
     stack.replaceChildren(...technologies);
     art.replaceChildren(project.querySelector('.project-visual').cloneNode(true));
+    const demoUrl = project.querySelector('.project-demo')?.href;
+    demo.hidden = !demoUrl;
+    if (demoUrl) demo.href = demoUrl;
+    else demo.removeAttribute('href');
     content.scrollTop = 0;
   }
 

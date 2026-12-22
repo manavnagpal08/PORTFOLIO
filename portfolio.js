@@ -270,14 +270,33 @@ const reel = document.querySelector('.project-reel');
 const projects = [...reel.querySelectorAll('.project')];
 mountProjectViewer(projects);
 const reelControls = document.querySelector('.reel-controls');
+const reelChapters = reelControls.querySelector('.reel-chapters');
 const reelCount = document.querySelector('#reel-count');
 const reelLeadIn = .04;
 const reelTravel = 1 - 2 * reelLeadIn;
 let activeProject = 0;
 let reelFrame = 0;
+const chapterButtons = projects.map((project, index) => {
+  const name = project.querySelector('h3').textContent;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Show ' + name);
+  button.setAttribute('aria-controls', 'project-reel');
+  const label = document.createElement('span');
+  label.className = 'reel-chapter-label';
+  label.textContent = name;
+  const number = document.createElement('span');
+  number.className = 'reel-chapter-number';
+  number.textContent = String(index + 1).padStart(2, '0');
+  button.append(label, number);
+  button.addEventListener('click', () => goToProject(index));
+  return button;
+});
+reelChapters.append(...chapterButtons);
 
 function updateReel() {
   reelFrame = 0;
+  const previousProject = activeProject;
   const bounds = reel.getBoundingClientRect();
   const center = (bounds.left + bounds.right) / 2;
   let nearest = Infinity;
@@ -289,6 +308,7 @@ function updateReel() {
     project.style.setProperty('--reel-turn', Math.sign(offset) * depth * -38 + 'deg');
     project.style.setProperty('--reel-scale', 1 - depth * .14);
     project.style.setProperty('--reel-drop', depth * 15 + 'px');
+    project.style.setProperty('--reel-z', depth * -105 + 'px');
     if (distance < nearest) {
       activeProject = index;
       nearest = distance;
@@ -296,9 +316,20 @@ function updateReel() {
   });
   projects.forEach((project, index) => {
     project.dataset.position = index < activeProject ? 'before' : index > activeProject ? 'after' : 'current';
+    if (index === activeProject) chapterButtons[index].setAttribute('aria-current', 'true');
+    else chapterButtons[index].removeAttribute('aria-current');
   });
   const count = [activeProject + 1, projects.length].map((number) => String(number).padStart(2, '0')).join(' / ');
   if (reelCount.textContent !== count) reelCount.textContent = count;
+  if (activeProject !== previousProject && reelChapters.clientWidth) {
+    const activeButton = chapterButtons[activeProject];
+    const start = activeButton.offsetLeft;
+    const end = start + activeButton.offsetWidth;
+    if (start < reelChapters.scrollLeft) reelChapters.scrollLeft = start - 3;
+    if (end > reelChapters.scrollLeft + reelChapters.clientWidth) {
+      reelChapters.scrollLeft = end - reelChapters.clientWidth + 3;
+    }
+  }
 }
 
 reel.classList.add('reel-active');
@@ -309,8 +340,8 @@ reel.addEventListener('scroll', () => {
 }, { passive: true });
 new ResizeObserver(updateReel).observe(reel);
 
-function stepReel(direction) {
-  const next = projects[(activeProject + direction + projects.length) % projects.length];
+function goToProject(index) {
+  const next = projects[index];
   // Offset geometry stays stable while adjacent cards tilt and scale.
   const left = next.offsetLeft - (reel.clientWidth - next.offsetWidth) / 2;
   if (root.classList.contains('scroll-scenes')) {
@@ -321,6 +352,10 @@ function stepReel(direction) {
     return;
   }
   reel.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}
+
+function stepReel(direction) {
+  goToProject((activeProject + direction + projects.length) % projects.length);
 }
 
 reelControls.addEventListener('click', (event) => {

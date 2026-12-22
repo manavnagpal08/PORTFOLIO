@@ -1,45 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume | Manav Nagpal</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c15">
+  <meta name="description" content="Manav Nagpal’s résumé with AI engineering experience, projects, technical skills, and certifications.">
+  <title>Résumé · Manav Nagpal</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="resume.css">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="logo">Manav Nagpal</div>
-    <div class="hamburger" onclick="toggleMenu()">☰</div>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="skills.html">Skills</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-      <span onclick="setTheme('lavender')">💜</span>
-      <span onclick="setTheme('hacker')">💻</span>
-      
-    </div>
-  </nav>
+<body class="cv-page">
+  <header class="cv-nav shell"><a class="brand" href="index.html"><span class="monogram" aria-hidden="true">M</span> Manav Nagpal</a><a class="nav-resume" href="index.html">Portfolio ↗</a></header>
+  <main class="cv shell">
+    <header class="cv-intro">
+      <p class="eyebrow"><span class="signal"></span> Résumé</p>
+      <h1>Manav Nagpal</h1>
+      <p>AI Engineer · B.Tech Artificial Intelligence and Data Science</p>
+      <div class="cv-links">
+        <a href="mailto:manav.nagpal2005@gmail.com">manav.nagpal2005@gmail.com</a>
+        <a href="https://www.linkedin.com/in/manav-nagpal-83b935209/">LinkedIn ↗</a>
+        <a href="https://github.com/manavnagpal08">GitHub ↗</a>
+      </div>
+    </header>
 
-  <section class="section">
-    <h2>My Resume</h2>
-    <p><a href="MANAV final  Resume (1).pdf" download class="btn">📄 Download Resume</a></p>
-    <iframe src="MANAV final  Resume (1).pdf" width="100%" height="600px" style="border: none;"></iframe>
-  </section>
-  <!-- Footer Section -->
-<footer class="footer">
-  <div class="wave-container">
-    <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-      <path fill="#00d9ff" fill-opacity="0.2" d="M0,96L60,122.7C120,149,240,203,360,197.3C480,192,600,128,720,96C840,64,960,64,1080,101.3C1200,139,1320,213,1380,250.7L1440,288L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
-    </svg>
-  </div>
-  <div class="footer-content">
-    <p>“Code with purpose. Build with passion.”</p>
-    <p>© 2025 Manav Nagpal | <a href="mailto:manav.nagpal2005@gmail.com">manav.nagpal2005@gmail.com</a></p>
-  </div>
-</footer>
+    <section aria-labelledby="cv-education">
+      <h2 id="cv-education">Education</h2>
+      <article class="cv-item">
+        <div class="cv-item-head"><h3>Alliance University</h3><p>2024–2028</p></div>
+        <p>B.Tech in Artificial Intelligence and Data Science, Bengaluru, India. CGPA 9.4.</p>
+      </article>
+    </section>
 
+    <section aria-labelledby="cv-experience">
+      <h2 id="cv-experience">Experience</h2>
+        <article class="cv-item">
+          <div class="cv-item-head"><h3>StayOps.ai</h3><p>May – Aug 2026</p></div>
+          <p class="cv-role">AI Engineer · Remote, California, USA</p><p>The role focuses on voice, video, and chat agents for customer support, lead generation, and scheduling. The stack includes the OpenAI Realtime API, WebRTC, FastAPI, PostgreSQL, Redis, and AWS.</p>
+        </article>
+        <article class="cv-item">
+          <div class="cv-item-head"><h3>IBM Sustainable Development Internship</h3><p>Dec 2025 – Feb 2026</p></div>
+          <p class="cv-role">AI Engineer Intern</p><p>Truth Shield uses LLMs and retrieval-augmented generation to check claims against verified knowledge bases. The work covers retrieval tuning, prompt engineering, and output validation.</p>
+        </article>
+    </section>
+
+    <section aria-labelledby="cv-projects">
+      <h2 id="cv-projects">Projects</h2>
+        <article class="cv-item">
+          <div class="cv-item-head"><h3>SUTRA AI</h3><a class="text-link" href="https://sutra-ai-os.vercel.app/">Live demo ↗</a></div>
+          <p>AI logistics operating system for route planning, risk prediction, and operational analytics. Built for Dell FutureMinds. It brings routing, SLA forecasting, cost, inventory, and geospatial insights into one workspace.</p>
+          <p class="cv-technologies">Python · FastAPI · Next.js · PostgreSQL · Scikit-learn · Gemini API · Mapbox GL</p>
+        </article>
+        <article class="cv-item">
+          <div class="cv-item-head"><h3>SmartStore AI</h3><a class="text-link" href="https://minitheft.vercel.app/live-monitoring">Live demo ↗</a></div>
+          <p>Turns live CCTV feeds into prioritized alerts for retail safety and operations. A computer vision pipeline and Java rules engine monitor safety zones, restricted access, checkout congestion, and unusual crowd density.</p>
+          <p class="cv-technologies">Python · Java · Computer vision · Object tracking · REST APIs</p>
+        </article>
+        <article class="cv-item">
+          <div class="cv-item-head"><h3>Rakshatantra AI</h3><a class="text-link" href="https://safesphere-hack-2.web.app/">Live demo ↗</a></div>
+          <p>Uses computer vision to flag PPE violations, fatigue, and unsafe behavior. The live monitoring pipeline processes camera feeds and routes alerts for hazardous workplace conditions.</p>
+          <p class="cv-technologies">Python · OpenCV · YOLO · Machine learning</p>
+        </article>
+        <article class="cv-item">
+          <div class="cv-item-head"><h3>VYOM AI</h3><a class="text-link" href="https://dell-final-master.vercel.app/">Live demo ↗</a></div>
+          <p>Monitors hardware telemetry and produces explainable failure-risk scores. A local-first application uses sample telemetry and an ensemble pipeline. The 7–30-day warning window is a design target.</p>
+          <p class="cv-technologies">React · FastAPI · Python · Scikit-learn · XGBoost · SQLite</p>
+        </article>
+        <article class="cv-item">
+          <div class="cv-item-head"><h3>PATRANET</h3></div>
+          <p>Extracts structured data from documents using locally hosted OCR and language models. The desktop workflow processes invoices, contracts, forms, and scans inside the organization’s environment.</p>
+          <p class="cv-technologies">Python · PaddleOCR · Llama 3.2 · SQLite · React · TypeScript · Tauri</p>
+        </article>
+        <article class="cv-item">
+          <div class="cv-item-head"><h3>ScreenerPro</h3><a class="text-link" href="https://candiatescr.web.app/">Live demo ↗</a></div>
+          <p>Supports job posting, résumé shortlisting, interviews, and recruiter dashboards. The résumé reports screening tests on 50,000+ records and 99.59% accuracy for its logistic regression matching model.</p><p>The résumé reports 76,800 model-training samples and 8,784 features. The accuracy figure refers to that model’s evaluation.</p>
+          <p class="cv-technologies">Python · Scikit-learn · Pandas · NumPy · NLP · LLMs · React · Firebase</p>
+        </article>
+        <article class="cv-item">
+          <div class="cv-item-head"><h3>Truth Shield</h3><a class="text-link" href="https://truthshield-ai-ibm.web.app/">Live demo ↗</a></div>
+          <p>Uses retrieval and language models to check claims against verified knowledge bases. The project comes from the IBM Sustainable Development Internship and includes retrieval tuning and output validation.</p>
+          <p class="cv-technologies">LLMs · RAG · Prompt engineering · Output validation</p>
+        </article>
+    </section>
+
+    <section aria-labelledby="resume-skills">
+      <h2 id="resume-skills">Technical skills</h2>
+      <dl class="cv-skills">
+          <div><dt>Languages</dt><dd>Python, Java, SQL, TypeScript, JavaScript</dd></div>
+          <div><dt>Machine learning</dt><dd>Supervised and unsupervised learning, Random Forest, XGBoost, logistic and linear regression, anomaly detection, predictive analytics, feature engineering, model evaluation</dd></div>
+          <div><dt>Deep learning and vision</dt><dd>TensorFlow, computer vision, OpenCV, YOLO, object detection and tracking, PaddleOCR</dd></div>
+          <div><dt>Generative AI and agents</dt><dd>LLMs, RAG, LangChain, prompt engineering, multi-agent orchestration, NLP, OpenAI API, Realtime API, tool calling, Gemini API, Llama 3.2, FAISS, ChromaDB</dd></div>
+          <div><dt>Data and analytics</dt><dd>Pandas, NumPy, Scikit-learn, statistics, A/B testing, experimentation, exploratory data analysis, data cleaning, Power BI, Tableau</dd></div>
+          <div><dt>Web and backend</dt><dd>FastAPI, REST APIs, JWT authentication, React, Next.js, Tailwind CSS, Tauri, WebRTC, event-driven design</dd></div>
+          <div><dt>Databases</dt><dd>PostgreSQL, SQLite, SQLAlchemy, Supabase, Redis, Firebase</dd></div>
+          <div><dt>Cloud and tools</dt><dd>AWS, Azure, Cloudflare, Git, GitHub, Linux</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="cv-leadership">
+      <h2 id="cv-leadership">Leadership and achievements</h2>
+      <p><strong>Lead, SIG AI &amp; Data Science, Alliance University.</strong> Collaborative AI and machine learning projects and peer-learning initiatives.</p>
+      <ul class="cv-list">
+          <li><strong>Dell FutureMinds</strong> · Grand Finale finalist · 2026 · Advanced from a field of 6,000+ participants.</li>
+          <li><strong>Alliance TechX</strong> · 2nd place</li>
+          <li><strong>CodeVeda</strong> · 3rd place</li>
+          <li><strong>PROGLINT</strong> · 1st runner-up</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cv-certs">
+      <h2 id="cv-certs">Certifications</h2>
+      <ul class="cv-list cv-certificates">
+          <li>Linux Fundamentals <span>HackerEarth</span></li>
+          <li>CS50 <span>Harvard University</span></li>
+          <li>Azure AI Apps &amp; Agents Developer Associate <span>Microsoft</span></li>
+          <li>Entrepreneurship <span>UC Irvine</span></li>
+          <li>Machine Learning <span>IBM</span></li>
+          <li>Python for Data Science <span>IBM</span></li>
+          <li>Machine Learning Crash Course <span>Google AI</span></li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>

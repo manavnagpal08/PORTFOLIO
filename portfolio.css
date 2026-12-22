@@ -182,7 +182,7 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 .reel-controls button:hover, .reel-controls button:focus-visible { border-color: var(--blue); color: var(--blue); }
 .project-reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .project-reel.reel-active { --panel: min(66vw, 690px); display: flex; overflow-x: auto; padding: 20px calc((100% - var(--panel)) / 2) 25px; scrollbar-width: thin; scrollbar-color: #466189 #111a2a; scroll-snap-type: x mandatory; perspective: 1200px; }
-.reel-active .project { flex: 0 0 var(--panel); scroll-snap-align: center; transform: translateY(var(--reel-drop, 0px)) rotateY(var(--reel-turn, 0deg)) scale(var(--reel-scale, 1)); transition: opacity .17s, border-color .17s; opacity: .65; }
+.reel-active .project { flex: 0 0 var(--panel); scroll-snap-align: center; transform: translate3d(0, var(--reel-drop, 0px), var(--reel-z, 0px)) rotateY(var(--reel-turn, 0deg)) scale(var(--reel-scale, 1)); transition: opacity .17s, border-color .17s; opacity: .65; }
 .reel-active .project[data-position="current"] { opacity: 1; border-color: #5774a7; }
 .project-visual { aspect-ratio: 2.05; background-size: 100% 100%; }
 .window-bar { position: absolute; z-index: 1; top: 0; inset-inline: 0; display: flex; gap: 4px; padding: 10px 12px; background: #09112088; border-bottom: 1px solid #9ebcff20; }
@@ -377,7 +377,7 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   display: block;
 }
 .scroll-scenes .portal::after { height: clamp(800px, 142svh, 1600px); }
-.scroll-scenes .work::after { height: clamp(340px, 62svh, 760px); }
+.scroll-scenes .work::after { height: clamp(650px, 116svh, 1380px); }
 .scroll-scenes .portal-stage,
 .scroll-scenes .work-stage {
   position: sticky;
@@ -424,6 +424,7 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 .scroll-scenes .door-label-scroll { display: inline; }
 .scroll-scenes .work-stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 2px minmax(0, 1fr);
   height: var(--scene-height);
   padding-block: clamp(8px, 2svh, 24px);
@@ -1224,4 +1225,77 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   .hero h1 { font-size: clamp(47px, 8.4vw, 63px); }
   .hero-intro { grid-row: 2; padding-top: 6px; font-size: 13px; }
   .hero-portrait { width: 65%; }
+}
+
+/* Project shortcuts and résumé highlights */
+.hero h1 > span:first-child { font-size: .87em; }
+.reel-chapters {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 3px;
+  scrollbar-width: thin;
+}
+.reel-controls .reel-chapters button {
+  flex: 0 0 auto;
+  width: auto;
+  height: 34px;
+  min-height: 34px;
+  border-radius: 6px;
+  padding-inline: 8px;
+  letter-spacing: -.02em;
+}
+.reel-controls .reel-chapters button[aria-current="true"] {
+  background: #a1bcff;
+  border-color: #a1bcff;
+  color: #102044;
+}
+.reel-chapter-number { display: none; }
+.viewer-demo, .project-demo { margin-top: 13px; }
+.viewer-demo[hidden] { display: none; }
+.toolkit-copy > .text-link { margin-top: 8px; }
+.achievement-section { padding-top: 6px; }
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 27px;
+}
+.achievement-grid article { padding: 17px; background: #14213a; border: 1px solid #30476f; border-radius: 8px; }
+.achievement-grid h3 { margin-top: 5px; font-size: clamp(24px, 3vw, 37px); line-height: 1.08; font-weight: 500; }
+.achievement-grid p:not(.eyebrow) { margin-top: 8px; color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) {
+  .reel-chapter-number { display: inline; }
+  .reel-chapter-label { display: none; }
+  .reel-controls .reel-chapters button { padding-inline: 6px; }
+  .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .reel-controls { gap: 6px; }
+  .scroll-scenes .skill-objects li { width: clamp(55px, 16vw, 75px); font-size: clamp(9px, 2.65vw, 13px); }
+  .scroll-scenes .toolkit-stage { padding-block: 17px 19px; }
+  .achievement-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 510px) {
+  .scroll-scenes .reel-chapters { display: none; }
+}
+
+.reel-chapters { position: relative; }
+.hero-screen-sutra {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 10%;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #294a7e, #14233d);
+  color: #deebff;
+  font: 600 clamp(14px, 2vw, 22px) var(--heading);
+}
+.hero-screen-sutra i { width: 84%; height: 4px; border-radius: 8px; background: #92baf77a; }
+.hero-screen-sutra i:last-child { width: 61%; }
+@media (pointer: coarse) {
+  .reel-controls .reel-chapters button { min-height: 44px; }
 }
