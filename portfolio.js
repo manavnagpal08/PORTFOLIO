@@ -254,6 +254,7 @@ door.addEventListener('click', (event) => {
 });
 
 const studio = document.querySelector('.hero-studio');
+const heroScene = studio.closest('.hero');
 studio.addEventListener('pointermove', (event) => {
   if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
   const bounds = studio.getBoundingClientRect();
@@ -377,6 +378,7 @@ const clamp = (value) => Math.min(1, Math.max(0, value));
 const ease = (value) => value * value * (3 - 2 * value);
 let stickyTop = header.offsetHeight;
 let scrollFrame = 0;
+let previousHero = -1;
 let previousDoor = -1;
 let previousReel = -1;
 let camera;
@@ -390,6 +392,12 @@ function sceneProgress(section, stage) {
 function updateScenes() {
   scrollFrame = 0;
   if (reducedMotion.matches) return;
+
+  const heroProgress = clamp((stickyTop - heroScene.getBoundingClientRect().top) / (heroScene.offsetHeight * .76));
+  if (heroProgress !== previousHero) {
+    previousHero = heroProgress;
+    studio.style.setProperty('--hero-progress', (1 - (1 - heroProgress) ** 2).toFixed(4));
+  }
 
   const doorwayProgress = sceneProgress(portal, portalStage);
   if (doorwayProgress !== previousDoor) {
