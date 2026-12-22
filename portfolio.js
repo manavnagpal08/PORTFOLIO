@@ -1,8 +1,10 @@
 import { mountProjectViewer } from './project-viewer.js';
+import { mountNavigation } from './navigation.js';
 import { mountClosing, mountJourney, mountRecognition, mountToolkit } from './chapters-motion.js';
 
 const canvas = document.querySelector('#sculpture');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const coarsePointer = matchMedia('(pointer: coarse)');
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 for (const visual of document.querySelectorAll('.project-visual')) {
@@ -147,7 +149,7 @@ function createRenderer() {
   const aspect = gl.getUniformLocation(program, 'aspect');
 
   return (x, y) => {
-    const density = Math.min(window.devicePixelRatio, 1.5);
+    const density = Math.min(window.devicePixelRatio, coarsePointer.matches ? 1.15 : 1.5);
     const width = Math.round(canvas.clientWidth * density);
     const height = Math.round(canvas.clientHeight * density);
     if (!width || !height || gl.isContextLost()) return;
@@ -177,6 +179,7 @@ if (render) {
   let visible = false;
   let elapsed = 0;
   let previous = 0;
+  let lastDraw = 0;
   let targetX = 0;
   let targetY = 0;
   let tiltX = 0;
@@ -191,9 +194,12 @@ if (render) {
 
     elapsed += previous ? Math.min(now - previous, 50) * .001 : 0;
     previous = now;
-    tiltX += (targetX - tiltX) * .065;
-    tiltY += (targetY - tiltY) * .065;
-    render(.33 + Math.sin(elapsed * .28) * .23 + tiltX, -.36 + elapsed * .17 + tiltY);
+    if (!coarsePointer.matches || now - lastDraw >= 30) {
+      lastDraw = now;
+      tiltX += (targetX - tiltX) * .065;
+      tiltY += (targetY - tiltY) * .065;
+      render(.33 + Math.sin(elapsed * .28) * .23 + tiltX, -.36 + elapsed * .17 + tiltY);
+    }
     if (visible && !document.hidden) frame = requestAnimationFrame(draw);
   }
 
@@ -365,6 +371,7 @@ const renderRecognition = mountRecognition(document.querySelector('.recognition'
 const renderClosing = mountClosing(document.querySelector('.closing'));
 const root = document.documentElement;
 const header = document.querySelector('.site-header');
+mountNavigation(header);
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const ease = (value) => value * value * (3 - 2 * value);
 let stickyTop = header.offsetHeight;
