@@ -84,11 +84,67 @@ function simulateDrop(radii, width, height) {
   return positions;
 }
 
-export function mountToolkit(tray, requestUpdate) {
+export function mountToolkit(tray, requestUpdate, reducedMotion) {
   const items = [...tray.children];
+  const display = tray.closest('.toolkit-display');
+  const name = display.querySelector('.toolkit-readout-name');
+  const example = display.querySelector('.toolkit-readout-example');
   let positions;
   let geometry;
   let previousFrame = -1;
+  let selected;
+
+  function selectSkill(button) {
+    if (selected === button) return;
+    selected?.setAttribute('aria-pressed', 'false');
+    selected = button;
+    button.setAttribute('aria-pressed', 'true');
+    name.textContent = button.textContent;
+    example.textContent = button.parentElement.dataset.example;
+    display.dataset.activeSkill = button.parentElement.dataset.skill;
+  }
+
+  tray.classList.add('is-interactive');
+  for (const item of items) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = item.textContent;
+    button.setAttribute('aria-pressed', 'false');
+    item.replaceChildren(button);
+    let drag;
+
+    function endDrag() {
+      drag = undefined;
+      item.classList.remove('is-dragging');
+      item.style.removeProperty('--drag-x');
+      item.style.removeProperty('--drag-y');
+    }
+
+    button.addEventListener('click', () => selectSkill(button));
+    item.addEventListener('pointerdown', (event) => {
+      if (reducedMotion.matches || !event.isPrimary || event.button !== 0) return;
+      drag = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
+    });
+    item.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerId !== drag.pointer) return;
+      const x = event.clientX - drag.x;
+      const y = event.clientY - drag.y;
+      if (!item.hasPointerCapture(event.pointerId)) {
+        if (Math.hypot(x, y) < 6) return;
+        item.setPointerCapture(event.pointerId);
+        item.classList.add('is-dragging');
+      }
+      item.style.setProperty('--drag-x', Math.max(-32, Math.min(32, x)) + 'px');
+      item.style.setProperty('--drag-y', Math.max(-34, Math.min(34, y)) + 'px');
+    });
+    item.addEventListener('pointerup', endDrag);
+    item.addEventListener('pointercancel', endDrag);
+    item.addEventListener('lostpointercapture', endDrag);
+    item.addEventListener('pointerleave', (event) => {
+      if (!item.hasPointerCapture(event.pointerId)) endDrag();
+    });
+  }
+  selectSkill(items[0].firstElementChild);
 
   function measure() {
     const width = tray.clientWidth;
@@ -114,6 +170,7 @@ export function mountToolkit(tray, requestUpdate) {
     const playhead = limit(progress / .77) * (frameCount - 1);
     if (previousFrame === playhead) return;
     previousFrame = playhead;
+    tray.style.setProperty('--skill-progress', progress);
     const frame = Math.floor(playhead);
     const blend = playhead - frame;
     const last = Math.min(frame + 1, frameCount - 1);
@@ -125,6 +182,7 @@ export function mountToolkit(tray, requestUpdate) {
       const y = positions[current + 1] + (positions[next + 1] - positions[current + 1]) * blend;
       item.style.setProperty('--fall-x', x.toFixed(2) + 'px');
       item.style.setProperty('--fall-y', y.toFixed(2) + 'px');
+      item.style.setProperty('--sphere-light', limit(Math.abs(positions[next + 1] - positions[current + 1]) / 15).toFixed(2));
     });
   };
 }

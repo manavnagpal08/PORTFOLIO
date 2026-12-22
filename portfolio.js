@@ -371,29 +371,6 @@ reel.addEventListener('keydown', (event) => {
 });
 
 const toolkit = document.querySelector('.skill-objects');
-toolkit.classList.add('is-interactive');
-for (const skill of toolkit.children) {
-  let drag;
-  skill.addEventListener('pointerdown', (event) => {
-    if (reducedMotion.matches || !event.isPrimary || event.button !== 0) return;
-    drag = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
-    skill.setPointerCapture(event.pointerId);
-    skill.classList.add('is-dragging');
-  });
-  skill.addEventListener('pointermove', (event) => {
-    if (!drag || event.pointerId !== drag.pointer) return;
-    const x = Math.max(-30, Math.min(30, event.clientX - drag.x));
-    const y = Math.max(-34, Math.min(34, event.clientY - drag.y));
-    skill.style.setProperty('--drag-x', x + 'px');
-    skill.style.setProperty('--drag-y', y + 'px');
-  });
-  skill.addEventListener('lostpointercapture', () => {
-    drag = null;
-    skill.classList.remove('is-dragging');
-    skill.style.removeProperty('--drag-x');
-    skill.style.removeProperty('--drag-y');
-  });
-}
 
 const work = document.querySelector('.work');
 const workStage = work.querySelector('.work-stage');
@@ -402,7 +379,7 @@ const portalStage = portal.querySelector('.portal-stage');
 const portalInner = portalStage.querySelector('.portal-inner');
 const toolkitSection = toolkit.closest('.stack-section');
 const toolkitStage = toolkit.closest('.toolkit-stage');
-const renderToolkit = mountToolkit(toolkit, requestSceneUpdate);
+const renderToolkit = mountToolkit(toolkit, requestSceneUpdate, reducedMotion);
 const renderJourney = mountJourney(document.querySelector('.journey'));
 const renderRecognition = mountRecognition(document.querySelector('.recognition'));
 const renderClosing = mountClosing(document.querySelector('.closing'));
