@@ -127,8 +127,16 @@
             <div class="project-copy">
               <p class="eyebrow">AI · Recruiting</p>
               <h3>Screener Pro</h3>
-              <p>Extracts skills from resumes, scores candidates, and summarizes the results in a recruiting dashboard.</p>
-              <details><summary>Project details</summary><p>Built with Python and Streamlit, with NLP for resume analysis and email integration for recruiting workflows.</p></details>
+              <p>Turns submitted résumés into skill summaries and candidate scores for recruiters.</p>
+              <details>
+                <summary>Project details</summary>
+                <p>A screening dashboard that brings résumé analysis and candidate email into one workflow.</p>
+                <ol class="project-workflow">
+                  <li><strong>Read résumés.</strong> Extract relevant skills from application documents.</li>
+                  <li><strong>Review candidates.</strong> Compare candidate scores and skill summaries in the dashboard.</li>
+                  <li><strong>Follow up.</strong> Use the built-in email integration.</li>
+                </ol>
+              </details>
             </div>
           </article>
           <article class="project" data-stack="RAG, Large language models">
@@ -143,8 +151,16 @@
             <div class="project-copy">
               <p class="eyebrow">AI · Information verification</p>
               <h3>TruthShield AI</h3>
-              <p>Helps verify WhatsApp forwards by checking claims against trusted sources.</p>
-              <details><summary>Project details</summary><p>Developed during the IBM AI for Sustainability internship. It uses retrieval-augmented generation and large language models to classify messages.</p></details>
+              <p>Checks claims in forwarded WhatsApp messages against trusted sources.</p>
+              <details>
+                <summary>Project details</summary>
+                <p>Built during the IBM AI for Sustainability internship to help people assess forwarded information.</p>
+                <ol class="project-workflow">
+                  <li><strong>Read the forward.</strong> Start with the text of a WhatsApp message.</li>
+                  <li><strong>Find evidence.</strong> Retrieve relevant material from trusted sources.</li>
+                  <li><strong>Assess the claim.</strong> Use a language model to classify the message with the retrieved context.</li>
+                </ol>
+              </details>
             </div>
           </article>
           <article class="project" data-stack="Microsoft Azure, Computer vision">
@@ -158,8 +174,16 @@
             <div class="project-copy">
               <p class="eyebrow">AI · Computer vision</p>
               <h3>ClearCrowd AI</h3>
-              <p>Visualizes real-time crowd density and provides a map-based view of how crowded an area is.</p>
-              <details><summary>Project details</summary><p>Built on Microsoft Azure, the project combines computer vision with a map interface for crowd monitoring.</p></details>
+              <p>Shows how crowded an area is on a real-time density map.</p>
+              <details>
+                <summary>Project details</summary>
+                <p>An Azure-based project that combines computer vision and map visualization for crowd monitoring.</p>
+                <ol class="project-workflow">
+                  <li><strong>Analyze visual data.</strong> Use computer vision to estimate crowd density.</li>
+                  <li><strong>Map the estimates.</strong> Show density across the monitored area.</li>
+                  <li><strong>Spot busy areas.</strong> Compare how crowded different areas are as the map updates.</li>
+                </ol>
+              </details>
             </div>
           </article>
         </div>
@@ -337,14 +361,20 @@
         <form method="dialog"><button class="viewer-close" aria-label="Close project overview" autofocus>×</button></form>
       </header>
       <div class="viewer-content">
-        <div class="viewer-art" aria-hidden="true"></div>
         <div class="viewer-copy">
           <p class="eyebrow viewer-category"></p>
           <h2 id="viewer-title"></h2>
           <p class="viewer-description"></p>
           <p class="viewer-details"></p>
+          <h3>How it works</h3>
+          <ol class="viewer-workflow"></ol>
+          <h3>Tech stack</h3>
           <ul class="viewer-stack" aria-label="Technologies used"></ul>
         </div>
+        <figure class="viewer-preview">
+          <div class="viewer-art" aria-hidden="true"></div>
+          <figcaption>Project illustration</figcaption>
+        </figure>
       </div>
       <footer class="viewer-actions">
         <button class="button secondary viewer-previous" type="button">← Previous</button>

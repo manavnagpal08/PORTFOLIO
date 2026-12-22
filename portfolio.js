@@ -285,8 +285,9 @@ function updateReel() {
     const offset = cardCenter - center;
     const distance = Math.abs(offset);
     const depth = Math.min(distance / project.offsetWidth, 1);
-    project.style.setProperty('--reel-turn', Math.sign(offset) * depth * -30 + 'deg');
-    project.style.setProperty('--reel-scale', 1 - depth * .11);
+    project.style.setProperty('--reel-turn', Math.sign(offset) * depth * -38 + 'deg');
+    project.style.setProperty('--reel-scale', 1 - depth * .14);
+    project.style.setProperty('--reel-drop', depth * 15 + 'px');
     if (distance < nearest) {
       activeProject = index;
       nearest = distance;

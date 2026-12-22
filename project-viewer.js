@@ -8,6 +8,8 @@ export function mountProjectViewer(projects) {
   const details = viewer.querySelector('.viewer-details');
   const indexLabel = viewer.querySelector('.viewer-index');
   const stack = viewer.querySelector('.viewer-stack');
+  const workflow = viewer.querySelector('.viewer-workflow');
+  const content = viewer.querySelector('.viewer-content');
   const art = viewer.querySelector('.viewer-art');
   const previous = viewer.querySelector('.viewer-previous');
   const next = viewer.querySelector('.viewer-next');
@@ -31,8 +33,10 @@ export function mountProjectViewer(projects) {
     description.textContent = summary.textContent;
     details.textContent = project.querySelector('details p').textContent;
     indexLabel.textContent = (currentIndex + 1) + ' / ' + projects.length;
+    workflow.replaceChildren(...Array.from(project.querySelectorAll('.project-workflow li'), (step) => step.cloneNode(true)));
     stack.replaceChildren(...technologies);
     art.replaceChildren(project.querySelector('.project-visual').cloneNode(true));
+    content.scrollTop = 0;
   }
 
   projects.forEach((project, index) => {
@@ -41,6 +45,7 @@ export function mountProjectViewer(projects) {
     button.className = 'viewer-trigger';
     button.type = 'button';
     button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-label', 'View project: ' + project.querySelector('h3').textContent);
     button.textContent = 'View project ↗';
     button.addEventListener('click', () => {
       opener = button;
