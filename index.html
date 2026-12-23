@@ -331,8 +331,23 @@
           <a class="text-link" href="#skills">Skip to skills <span aria-hidden="true">↓</span></a>
         </header>
         <search class="github-repos-tools">
-          <label for="github-repo-search">Search repositories</label>
-          <input type="search" id="github-repo-search" placeholder="Name, language, or keyword" aria-controls="github-repo-list" disabled>
+          <div class="github-repo-search-field">
+            <label for="github-repo-search">Search repositories</label>
+            <input type="search" id="github-repo-search" placeholder="Name, language, or keyword" aria-controls="github-repo-list" disabled>
+          </div>
+          <div>
+            <label for="github-repo-language">Primary language</label>
+            <select id="github-repo-language" aria-controls="github-repo-list" disabled>
+              <option value="">All languages</option>
+            </select>
+          </div>
+          <div>
+            <label for="github-repo-sort">Sort by</label>
+            <select id="github-repo-sort" aria-controls="github-repo-list" disabled>
+              <option value="latest">Latest push</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
         </search>
         <ul class="github-repo-list" id="github-repo-list" role="list"></ul>
       </section>

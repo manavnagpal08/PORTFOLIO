@@ -5,6 +5,8 @@ const calendarURL = 'https://github-contributions-api.jogruber.de/v4/' + account
 const numbers = new Intl.NumberFormat('en');
 const months = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
 const dates = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
+const names = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+const unspecifiedLanguage = 'no-language';
 
 async function readJSON(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(6500) });
@@ -20,8 +22,8 @@ async function fetchRepositories() {
     repositories.push(...data.filter((repo) => repo.private === false && repo.owner.login.toLowerCase() === account));
     url = links.match(/<(https:\/\/api\.github\.com\/[^>]+)>;\s*rel="next"/)?.[1];
   }
-  return repositories.map(({ name, description, language, fork, archived }) => ({
-    name, description, language, fork, archived,
+  return repositories.map(({ name, description, language, fork, archived, pushed_at }) => ({
+    name, description, language, fork, archived, pushedAt: pushed_at,
   }));
 }
 
@@ -81,26 +83,70 @@ function drawCalendar(section, contributions) {
 function mountRepositoryList(section) {
   const list = section.querySelector('.github-repo-list');
   const search = section.querySelector('#github-repo-search');
+  const language = section.querySelector('#github-repo-language');
+  const sort = section.querySelector('#github-repo-sort');
   const status = section.querySelector('#github-repo-status');
   const total = section.querySelector('#github-repo-total');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const revealObserver = new IntersectionObserver((entries) => {
+    let stagger = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || target.hidden || !list.contains(target)) continue;
+      revealObserver.unobserve(target);
+      if (reducedMotion.matches || target.matches(':focus-within')) continue;
+      target.style.setProperty('--repo-enter-delay', Math.min(stagger++, 4) * 26 + 'ms');
+      target.classList.add('repo-card-entering');
+    }
+  }, { rootMargin: '0px 0px -18px', threshold: .08 });
+  for (const eventName of ['animationend', 'animationcancel']) {
+    list.addEventListener(eventName, ({ target, animationName }) => {
+      if (animationName === 'repo-card-enter') target.classList.remove('repo-card-entering');
+    });
+  }
   let cards = [];
   let signature;
   let source = '';
 
   function filterCards() {
     const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const selectedLanguage = language.value;
     let visible = 0;
-    for (const { item, keywords } of cards) {
-      const matches = terms.every((term) => keywords.includes(term));
+    for (const { item, keywords, repo } of cards) {
+      const matches = (!selectedLanguage || selectedLanguage === (repo.language || unspecifiedLanguage)) &&
+        terms.every((term) => keywords.includes(term));
       if (item.hidden === matches) item.hidden = !matches;
       if (matches) visible++;
     }
-    status.textContent = visible === 0 && terms.length
+    const filtering = terms.length > 0 || Boolean(selectedLanguage);
+    status.textContent = visible === 0 && filtering
       ? 'No repositories match your search.'
-      : (terms.length ? numbers.format(visible) + ' of ' : '') + numbers.format(cards.length) +
+      : (filtering ? numbers.format(visible) + ' of ' : '') + numbers.format(cards.length) +
         (cards.length === 1 ? ' repository · ' : ' repositories · ') + source;
   }
+
+  function updateLanguages() {
+    const previous = language.value;
+    const languages = [...new Set(cards.map(({ repo }) => repo.language).filter(Boolean))].sort(names.compare);
+    const options = languages.map((name) => new Option(name, name));
+    if (cards.some(({ repo }) => !repo.language)) options.push(new Option('No language detected', unspecifiedLanguage));
+    language.options.length = 1;
+    language.append(...options);
+    language.value = options.some((option) => option.value === previous) ? previous : '';
+  }
+
+  function orderCards() {
+    const ordered = [...cards];
+    if (sort.value === 'name') {
+      ordered.sort((a, b) => names.compare(a.repo.name, b.repo.name));
+    } else {
+      ordered.sort((a, b) => (b.repo.pushedAt ?? '').localeCompare(a.repo.pushedAt ?? ''));
+    }
+    list.append(...ordered.map(({ item }) => item));
+  }
+
   search.addEventListener('input', filterCards);
+  language.addEventListener('change', filterCards);
+  sort.addEventListener('change', orderCards);
 
   function buildCard(repo) {
     const item = document.createElement('li');
@@ -116,23 +162,40 @@ function mountRepositoryList(section) {
       item.append(description);
     }
     const tags = [repo.language, repo.fork && 'Fork', repo.archived && 'Archived'].filter(Boolean);
-    if (tags.length) {
+    const pushed = Date.parse(repo.pushedAt);
+    if (tags.length || Number.isFinite(pushed)) {
       const info = document.createElement('small');
-      info.textContent = tags.join(' · ');
+      if (tags.length) {
+        const metadata = document.createElement('span');
+        metadata.textContent = tags.join(' · ');
+        info.append(metadata);
+      }
+      if (Number.isFinite(pushed)) {
+        const time = document.createElement('time');
+        time.dateTime = repo.pushedAt;
+        time.textContent = 'Pushed ' + dates.format(pushed);
+        info.append(time);
+      }
       item.append(info);
     }
-    return { item, keywords: [repo.name, repo.description, ...tags].join(' ').toLowerCase() };
+    return { item, repo, keywords: [repo.name, repo.description, ...tags].join(' ').toLowerCase() };
   }
 
   return (data, label) => {
     const nextSignature = JSON.stringify(data);
     if (signature !== nextSignature) {
       signature = nextSignature;
+      revealObserver.disconnect();
       cards = data.map(buildCard);
-      list.replaceChildren(...cards.map(({ item }) => item));
+      list.replaceChildren();
+      updateLanguages();
+      orderCards();
+      for (const { item } of cards) revealObserver.observe(item);
     }
     source = label;
     search.disabled = false;
+    language.disabled = false;
+    sort.disabled = false;
     total.textContent = numbers.format(cards.length);
     filterCards();
   };

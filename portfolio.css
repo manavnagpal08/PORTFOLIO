@@ -1895,14 +1895,23 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 }
 .github-repos-tools {
   display: grid;
-  gap: 6px;
-  max-width: 460px;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 850px;
   margin-bottom: 18px;
   color: #c8d6ef;
   font-size: 13px;
 }
-.github-repos input {
+.github-repos-tools > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
   min-width: 0;
+}
+.github-repos-tools :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
   padding: 10px 12px;
   border: 1px solid #456089;
   border-radius: 7px;
@@ -1910,6 +1919,10 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   color: #edf5ff;
   font: inherit;
   font-size: 16px;
+}
+@media (max-width: 560px) {
+  .github-repos-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .github-repo-search-field { grid-column: 1 / -1; }
 }
 .github-repo-list {
   display: grid;
@@ -1954,4 +1967,20 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 .github-repo-list li:is(:hover, :focus-within) { border-color: #698ac4; }
 .github-repo-list a:focus-visible::after { outline: 2px solid #a4beff; }
 .github-repo-list p, .github-repo-list small { margin: 0; color: #aab9d0; font-size: 13px; }
-.github-repo-list small { font-family: var(--mono); font-size: 11px; }
+.github-repo-list small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.github-repo-list time { color: #9eafd0; }
+@media (prefers-reduced-motion: no-preference) {
+  .github-repo-list .repo-card-entering:not(:focus-within) {
+    animation: repo-card-enter 370ms cubic-bezier(.2, .7, .25, 1) var(--repo-enter-delay, 0ms) backwards;
+  }
+  @keyframes repo-card-enter {
+    from { transform: translateY(16px); opacity: .42; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
