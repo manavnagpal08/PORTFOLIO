@@ -188,10 +188,7 @@ export function mountGitHubWork(section, requestSceneUpdate) {
     }
   }
 
-  loadCalendar();
-  loadRepositories();
-
-  return (progress) => {
+  function draw(progress) {
     if (!rows.length || progress === lastProgress) return;
     lastProgress = progress;
     for (const [index, row] of rows.entries()) {
@@ -200,5 +197,7 @@ export function mountGitHubWork(section, requestSceneUpdate) {
       row.style.opacity = (.27 + reveal * .73).toFixed(3);
       row.style.transform = reveal === 1 ? 'none' : 'translateY(' + ((1 - reveal) * 14).toFixed(1) + 'px)';
     }
-  };
+  }
+
+  return { draw, ready: Promise.all([loadCalendar(), loadRepositories()]) };
 }

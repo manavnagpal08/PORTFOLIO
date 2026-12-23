@@ -198,6 +198,10 @@ reel.addEventListener('keydown', (event) => {
 const githubWork = document.querySelector('.github-work');
 const githubCalendar = githubWork.querySelector('.github-calendar-panel');
 let drawGitHubCalendar;
+let githubReady;
+let githubLoading;
+let pendingChapter;
+const chaptersAfterGitHub = ['#skills', '#journey', '#recognition', '#contact'];
 githubWork.querySelector('.featured-index').addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -210,15 +214,55 @@ githubWork.querySelector('.featured-index').addEventListener('click', (event) =>
 });
 
 const githubObserver = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) return;
-  githubObserver.disconnect();
-  import('./github-work.js')
-    .then(({ mountGitHubWork }) => {
-      drawGitHubCalendar = mountGitHubWork(githubWork, requestSceneUpdate);
-    })
-    .catch((error) => console.warn('GitHub section unavailable:', error.message));
+  if (entry.isIntersecting) loadGitHubWork();
 }, { rootMargin: '360px 0px' });
 githubObserver.observe(githubWork);
+
+function loadGitHubWork() {
+  if (githubLoading) return githubLoading;
+  githubObserver.disconnect();
+  githubLoading = import('./github-work.js')
+    .then(({ mountGitHubWork }) => {
+      const calendar = mountGitHubWork(githubWork, requestSceneUpdate);
+      drawGitHubCalendar = calendar.draw;
+      return calendar.ready;
+    })
+    .catch((error) => console.warn('GitHub section unavailable:', error.message))
+    .finally(() => { githubReady = true; });
+  return githubLoading;
+}
+
+document.addEventListener('click', async (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  pendingChapter = link.hash;
+  if (githubReady || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!chaptersAfterGitHub.includes(link.hash)) return;
+  // Resolve the lazy grid's height before starting a smooth jump past it.
+  event.preventDefault();
+  const from = location.hash;
+  await loadGitHubWork();
+  if (pendingChapter !== link.hash || location.hash !== from) return;
+  if (location.hash === link.hash) document.getElementById(link.hash.slice(1)).scrollIntoView();
+  else location.hash = link.hash;
+});
+
+const initialChapter = location.hash;
+if (chaptersAfterGitHub.includes(initialChapter)) {
+  const interaction = new AbortController();
+  const cancelAlignment = () => interaction.abort();
+  window.addEventListener('wheel', cancelAlignment, { passive: true, signal: interaction.signal });
+  window.addEventListener('touchmove', cancelAlignment, { passive: true, signal: interaction.signal });
+  window.addEventListener('keydown', cancelAlignment, { signal: interaction.signal });
+  loadGitHubWork().then(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!interaction.signal.aborted && !pendingChapter && location.hash === initialChapter) {
+        document.getElementById(initialChapter.slice(1)).scrollIntoView({ behavior: 'instant' });
+      }
+      interaction.abort();
+    }));
+  });
+}
 
 const toolkit = document.querySelector('.skill-objects');
 
