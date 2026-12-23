@@ -252,16 +252,17 @@ export function mountGitHubWork(section, requestSceneUpdate) {
   }
 
   async function loadRepositories() {
-    let liveApplied = false;
+    let finished = false;
     const projectNotes = loadProjectNotes();
     Promise.all([savedData(), projectNotes]).then(([{ data }, catalog]) => {
-      if (!liveApplied) showRepos(data.repositories, 'Checking GitHub for updates', catalog);
+      if (!finished) showRepos(data.repositories, 'Checking GitHub for updates', catalog);
     }).catch(() => {});
     try {
       const [repositories, catalog] = await Promise.all([fetchRepositories(), projectNotes]);
-      liveApplied = true;
+      finished = true;
       showRepos(repositories, 'Synced from GitHub', catalog);
     } catch {
+      finished = true;
       try {
         const { data } = await savedData();
         showRepos(data.repositories, 'Saved list · ' + dates.format(new Date(data.capturedAt)), await projectNotes);
