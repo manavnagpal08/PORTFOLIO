@@ -1,6 +1,6 @@
 import { mountProjectViewer } from './project-viewer.js';
 import { mountNavigation } from './navigation.js';
-import { mountClosing, mountJourney, mountRecognition, mountToolkit } from './chapters-motion.js';
+import { mountAbout, mountClosing, mountJourney, mountRecognition, mountToolkit } from './chapters-motion.js';
 
 const canvas = document.querySelector('#sculpture');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -383,6 +383,7 @@ const renderToolkit = mountToolkit(toolkit, requestSceneUpdate, reducedMotion);
 const renderJourney = mountJourney(document.querySelector('.journey'));
 const renderRecognition = mountRecognition(document.querySelector('.recognition'));
 const renderClosing = mountClosing(document.querySelector('.closing'));
+const renderAbout = mountAbout(document.querySelector('.about-section'));
 const root = document.documentElement;
 const header = document.querySelector('.site-header');
 mountNavigation(header);
@@ -423,10 +424,11 @@ function updateScenes() {
     door.style.setProperty('--door-y', camera.y * approach + 'px');
     door.style.setProperty('--door-scale', 1 + (camera.scale - 1) * approach);
     door.style.setProperty('--tunnel-scale', 1 + approach * .55);
-    door.style.setProperty('--door-glimpse', ease(clamp(angle / 70)) * (1 - approach) * .83);
+    door.style.setProperty('--door-glimpse', ease(clamp(angle / 70)) * (1 - through) * .83);
     portalStage.style.setProperty('--portal-copy-opacity', 1 - clamp(approach * 2));
     portalStage.style.setProperty('--threshold', through);
   }
+  renderAbout(doorwayProgress);
 
   const reelPosition = clamp((sceneProgress(work, workStage) - reelLeadIn) / reelTravel);
   if (reelPosition !== previousReel) {
@@ -456,6 +458,7 @@ function refreshScenes() {
   previousDoor = -1;
   previousReel = -1;
   if (reducedMotion.matches) {
+    renderAbout(1, false);
     renderJourney(false);
     renderRecognition(false);
     renderClosing(false);

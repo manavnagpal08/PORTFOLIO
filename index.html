@@ -91,17 +91,24 @@
     <section class="about-section" id="about" aria-labelledby="about-title">
       <div class="section about shell">
         <figure class="profile">
-          <img src="portfolio-assets/manav-cinematic-560.webp" loading="lazy" width="560" height="700" alt="Portrait of Manav Nagpal">
+          <div class="profile-frame">
+            <img src="portfolio-assets/manav-cinematic-560.webp"
+                 srcset="portfolio-assets/manav-cinematic-560.webp 560w, portfolio-assets/manav-cinematic.webp 1122w"
+                 sizes="(max-width: 760px) 248px, 390px"
+                 loading="lazy" width="560" height="700" alt="Portrait of Manav Nagpal">
+          </div>
           <figcaption>Manav Nagpal <span>Bengaluru, India</span></figcaption>
         </figure>
-        <div>
-          <p class="eyebrow"><span class="signal"></span> About</p>
-          <h2 id="about-title" tabindex="-1">Hi, I’m <em>Manav.</em></h2>
-          <p class="about-intro">I’m studying Artificial Intelligence and Data Science at Alliance University. I build end-to-end AI applications, from retrieval and model development to APIs and the interfaces people use.</p>
+        <div class="about-copy">
+          <div class="about-story">
+            <p class="eyebrow"><span class="signal"></span> About</p>
+            <h2 id="about-title" tabindex="-1">Hi, I’m <em>Manav.</em></h2>
+            <p class="about-intro">I’m studying Artificial Intelligence and Data Science at Alliance University. I build end-to-end AI applications, from retrieval and model development to APIs and the interfaces people use.</p>
+          </div>
           <dl class="facts">
-            <div><dt>Education</dt><dd>B.Tech, AI &amp; Data Science</dd></div>
-            <div><dt>Study period</dt><dd>2024–2028</dd></div>
-            <div><dt>CGPA</dt><dd>9.4</dd></div>
+            <div class="about-stat"><dt>CGPA</dt><dd><span data-counter="9.4" aria-hidden="true">9.4</span><span class="about-sr-only">9.4</span></dd></div>
+            <div class="about-stat"><dt>Expected graduation</dt><dd>2028</dd></div>
+            <div class="about-stat"><dt>Live project demos</dt><dd><span data-counter="6" aria-hidden="true">6</span><span class="about-sr-only">6</span></dd></div>
           </dl>
           <a class="text-link" href="#recognition">View certifications <span aria-hidden="true">↗</span></a>
         </div>

@@ -187,6 +187,50 @@ export function mountToolkit(tray, requestUpdate, reducedMotion) {
   };
 }
 
+export function mountAbout(section) {
+  const portrait = section.querySelector('.profile');
+  const copy = section.querySelector('.about-copy');
+  const facts = [...section.querySelectorAll('.about-stat')].map((element) => {
+    const counter = element.querySelector('[data-counter]');
+    return { element, counter, value: Number(counter?.dataset.counter) };
+  });
+  const stage = (value) => {
+    const phase = limit(value);
+    return phase * phase * (3 - 2 * phase);
+  };
+  const track = (viewport, top, start, end) => stage((viewport * start - top) / (viewport * (start - end)));
+  let previousPortrait = -1;
+  let previousCopy = -1;
+
+  return (doorwayProgress, motion = true) => {
+    const viewport = window.innerHeight;
+    const handoff = motion ? stage((doorwayProgress - .71) / .20) : 1;
+    const portraitProgress = motion ? handoff * track(viewport, portrait.getBoundingClientRect().top, .93, .53) : 1;
+    const copyProgress = motion ? Math.min(stage((portraitProgress - .12) / .88), track(viewport, copy.getBoundingClientRect().top, .87, .49)) : 1;
+    const statsProgress = stage((copyProgress - .23) / .77);
+    if (portraitProgress !== previousPortrait) {
+      section.style.setProperty('--about-portrait', portraitProgress.toFixed(3));
+      previousPortrait = portraitProgress;
+    }
+    if (copyProgress !== previousCopy) {
+      section.style.setProperty('--about-copy', copyProgress.toFixed(3));
+      previousCopy = copyProgress;
+    }
+
+    for (let index = 0; index < facts.length; index++) {
+      const { element, counter, value } = facts[index];
+      const amount = motion
+        ? Math.min(statsProgress, track(viewport, element.getBoundingClientRect().top, .95 - index * .045, .70 - index * .045))
+        : 1;
+      element.style.setProperty('--stat-reveal', amount.toFixed(3));
+      if (counter) {
+        const text = (value * amount).toFixed(Number.isInteger(value) ? 0 : 1);
+        if (counter.textContent !== text) counter.textContent = text;
+      }
+    }
+  };
+}
+
 export function mountJourney(section) {
   const timeline = section.querySelector('.milestones');
   const milestones = [...timeline.children];
