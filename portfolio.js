@@ -1,6 +1,6 @@
 import { mountProjectViewer } from './project-viewer.js';
 import { mountNavigation } from './navigation.js';
-import { mountAbout, mountClosing, mountJourney, mountRecognition, mountToolkit } from './chapters-motion.js';
+import { mountAbout, mountClosing, mountJourney, mountRecognition, mountSceneTransitions, mountToolkit } from './chapters-motion.js';
 
 const canvas = document.querySelector('#sculpture');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -384,6 +384,7 @@ const renderJourney = mountJourney(document.querySelector('.journey'));
 const renderRecognition = mountRecognition(document.querySelector('.recognition'));
 const renderClosing = mountClosing(document.querySelector('.closing'));
 const renderAbout = mountAbout(document.querySelector('.about-section'));
+const renderTransitions = mountSceneTransitions(document.querySelector('#main'));
 const root = document.documentElement;
 const header = document.querySelector('.site-header');
 mountNavigation(header);
@@ -440,6 +441,7 @@ function updateScenes() {
   renderJourney();
   renderRecognition();
   renderClosing();
+  renderTransitions();
 }
 
 function requestSceneUpdate() {

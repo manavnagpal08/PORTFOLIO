@@ -392,20 +392,6 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 .project-reel { position: relative; }
 #about-title:focus { outline: none; }
 
-@keyframes chapter-arrival {
-  from { translate: 0 26px; }
-  to { translate: 0 0; }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .portal-copy, .work .section-head {
-      animation: chapter-arrival linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 27%;
-    }
-  }
-}
-
 /* Perspective and lighting for the opening scene */
 .hero-studio { --pan-x: 0px; --pan-y: 0px; }
 .hero-studio .scene-grid {
@@ -544,7 +530,7 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: var(--about-bg);
+  background: radial-gradient(ellipse at 50% 52%, #f5f9ff, var(--about-bg) 70%);
   opacity: var(--threshold, 0);
   pointer-events: none;
 }
@@ -1702,4 +1688,68 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   .about-story h2 { font-size: clamp(36px, 8.8svh, 50px); }
   .about-intro { margin-top: 11px; }
   .facts dd { font-size: clamp(31px, 9svh, 47px); }
+}
+
+/* Light travels across a short color blend between chapters. */
+.scene-bridge {
+  --bridge-from: #090f1f;
+  --bridge-to: #0a1225;
+  --bridge-glow: #78aaff5c;
+  position: relative;
+  isolation: isolate;
+  height: clamp(52px, 11svh, 104px);
+  overflow: clip;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--bridge-from), var(--bridge-mid, #142850) 53%, var(--bridge-to));
+}
+.hero-portal {
+  --bridge-from: #080c15;
+  --bridge-mid: #243b66;
+  --bridge-to: #365383;
+  --bridge-glow: #b4d2ff81;
+}
+.about-work {
+  --bridge-from: var(--about-bg);
+  --bridge-mid: #6e89b2;
+  --bridge-to: #080c15;
+  --bridge-glow: #d4e5ff9c;
+}
+.work-skills { --bridge-from: #080c15; --bridge-to: #090f1f; }
+.skills-journey { --bridge-from: #090f1f; --bridge-to: #0a1021; }
+.journey-recognition { --bridge-from: #0a1021; --bridge-to: #0a1225; }
+.recognition-contact { --bridge-from: #0a1225; --bridge-to: #090f20; }
+.scene-bridge::before,
+.scene-bridge::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.scene-bridge::before {
+  inset-block: 0;
+  background: radial-gradient(ellipse at 50% 50%, var(--bridge-glow), transparent 65%);
+  opacity: .35;
+}
+.scene-bridge::after {
+  inset-block: 0;
+  background: radial-gradient(ellipse 79% 76% at 50% 108%, transparent 83%, var(--bridge-glow) 86%, transparent 90%);
+  mask-image: linear-gradient(90deg, transparent 4%, #000 30% 70%, transparent 96%);
+  opacity: .27;
+}
+.scroll-scenes .scene-bridge::before {
+  opacity: calc(.22 + var(--bridge-light, 0) * .64);
+  transform: translate3d(0, calc((var(--bridge-position, .5) - .5) * 30px), 0);
+}
+.scroll-scenes .scene-bridge::after {
+  transform: translate3d(0, calc((var(--bridge-position, .5) - .5) * 30px), 0) scaleX(calc(.48 + var(--bridge-light, 0) * .52));
+  opacity: calc(.12 + var(--bridge-light, 0) * .58);
+}
+.scroll-scenes [data-scene-intro] {
+  translate: 0 calc((1 - var(--scene-arrival, 1)) * 21px);
+}
+.scroll-scenes [data-scene-intro]:focus-within { translate: none; }
+@media (max-width: 760px) {
+  .scene-bridge { height: clamp(38px, 8svh, 68px); }
+  .scroll-scenes [data-scene-intro] { translate: 0 calc((1 - var(--scene-arrival, 1)) * 12px); }
+  .scroll-scenes [data-scene-intro]:focus-within { translate: none; }
 }

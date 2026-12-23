@@ -2,6 +2,42 @@ const frameCount = 169;
 const timeStep = 1 / 60;
 const limit = (value) => Math.min(1, Math.max(0, value));
 
+export function mountSceneTransitions(main) {
+  const transitions = [...main.querySelectorAll('.scene-bridge')].map((bridge) => ({
+    bridge,
+    heading: bridge.nextElementSibling.querySelector('[data-scene-intro]'),
+    previous: -1,
+    previousHeading: -1,
+  }));
+  const soften = (progress) => progress * progress * (3 - 2 * progress);
+
+  return () => {
+    const viewport = window.innerHeight;
+    const remaining = document.documentElement.scrollHeight - window.scrollY - viewport;
+    const frames = transitions.map(({ bridge }) => bridge.getBoundingClientRect());
+    for (const [index, transition] of transitions.entries()) {
+      const { bridge, heading } = transition;
+      const bounds = frames[index];
+      const traveled = viewport * .94 - bounds.top;
+      const travel = Math.max(1, Math.min(viewport * .83 + bounds.height, traveled + remaining));
+      const position = limit(traveled / travel);
+      if (position !== transition.previous) {
+        transition.previous = position;
+        bridge.style.setProperty('--bridge-position', soften(position).toFixed(3));
+        bridge.style.setProperty('--bridge-light', soften(1 - Math.abs(position * 2 - 1)).toFixed(3));
+      }
+      if (!heading) continue;
+
+      // The incoming chapter starts to settle just after its seam enters view.
+      const arrival = soften(limit((viewport * .84 - bounds.bottom) / (viewport * .50)));
+      if (arrival !== transition.previousHeading) {
+        transition.previousHeading = arrival;
+        heading.style.setProperty('--scene-arrival', arrival.toFixed(3));
+      }
+    }
+  };
+}
+
 function keepInTray(ball, width, height) {
   if (ball.x < ball.radius) {
     ball.x = ball.radius;
