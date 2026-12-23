@@ -196,6 +196,8 @@ reel.addEventListener('keydown', (event) => {
 });
 
 const githubWork = document.querySelector('.github-work');
+const githubCalendar = githubWork.querySelector('.github-calendar-panel');
+let drawGitHubCalendar;
 githubWork.querySelector('.featured-index').addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -211,7 +213,9 @@ const githubObserver = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   githubObserver.disconnect();
   import('./github-work.js')
-    .then(({ mountGitHubWork }) => mountGitHubWork(githubWork))
+    .then(({ mountGitHubWork }) => {
+      drawGitHubCalendar = mountGitHubWork(githubWork, requestSceneUpdate);
+    })
     .catch((error) => console.warn('GitHub section unavailable:', error.message));
 }, { rootMargin: '360px 0px' });
 githubObserver.observe(githubWork);
@@ -287,6 +291,10 @@ const scenes = [
   { section: portal, stage: portalStage, draw: (scene, y) => updateDoor(sceneProgress(scene, y)) },
   { section: about, draw: (_scene, _y, doorwayProgress) => renderAbout.draw(doorwayProgress) },
   { section: work, stage: workStage, draw: (scene, y) => updateWork(sceneProgress(scene, y)) },
+  { section: githubCalendar, draw: (scene, y) => {
+    const viewport = window.innerHeight;
+    drawGitHubCalendar?.(clamp((y + viewport * .94 - scene.top) / (viewport * .53)));
+  } },
   { section: toolkitSection, stage: toolkitStage, draw: (scene, y) => renderToolkit(sceneProgress(scene, y)) },
   { section: journey, draw: () => renderJourney.draw() },
   { section: recognition, draw: () => renderRecognition.draw() },
@@ -346,6 +354,7 @@ function refreshScenes() {
   previousReel = -1;
   if (!reducedMotion.matches) measureScrollScenes();
   if (reducedMotion.matches) {
+    drawGitHubCalendar?.(1);
     renderAbout.draw(1, false);
     renderJourney.draw(false);
     renderRecognition.draw(false);

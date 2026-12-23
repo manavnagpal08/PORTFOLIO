@@ -31,7 +31,11 @@ function drawCalendar(section, contributions) {
   const monthGrid = scroller.querySelector('.github-months');
   const summary = section.querySelector('#github-calendar-summary');
   const legend = section.querySelector('.github-legend');
-  const dayCells = document.createDocumentFragment();
+  const rows = Array.from({ length: 7 }, () => {
+    const row = document.createElement('div');
+    row.className = 'github-day-row';
+    return row;
+  });
   const monthLabels = document.createDocumentFragment();
   const start = new Date(contributions[0].date + 'T00:00:00Z').getUTCDay();
   const weeks = Math.ceil((start + contributions.length) / 7);
@@ -41,13 +45,13 @@ function drawCalendar(section, contributions) {
   for (const [index, day] of contributions.entries()) {
     const date = new Date(day.date + 'T00:00:00Z');
     const week = Math.floor((start + index) / 7) + 1;
-    const weekday = date.getUTCDay() + 1;
+    const weekday = date.getUTCDay();
     const count = numbers.format(day.count);
     const cell = document.createElement('span');
     cell.dataset.level = day.level;
     cell.title = count + (day.count === 1 ? ' contribution · ' : ' contributions · ') + dates.format(date);
-    cell.style.gridArea = weekday + ' / ' + week;
-    dayCells.append(cell);
+    cell.style.gridColumn = week;
+    rows[weekday].append(cell);
     total += day.count;
 
     const month = date.getUTCMonth();
@@ -65,12 +69,13 @@ function drawCalendar(section, contributions) {
   scroller.style.setProperty('--weeks', weeks);
   const previousWidth = scroller.scrollWidth;
   const atLatest = scroller.hidden || previousWidth - scroller.scrollLeft - scroller.clientWidth < 5;
-  dayGrid.replaceChildren(dayCells);
+  dayGrid.replaceChildren(...rows);
   monthGrid.replaceChildren(monthLabels);
   summary.textContent = numbers.format(total) + ' contributions · Past 12 months';
   scroller.hidden = false;
   legend.hidden = false;
   if (atLatest) scroller.scrollLeft = scroller.scrollWidth;
+  return rows;
 }
 
 function mountRepositoryList(section) {
@@ -78,67 +83,85 @@ function mountRepositoryList(section) {
   const search = section.querySelector('#github-repo-search');
   const status = section.querySelector('#github-repo-status');
   const total = section.querySelector('#github-repo-total');
-  let repositories = [];
+  let cards = [];
+  let signature;
   let source = '';
 
-  function render() {
-    const query = search.value.trim().toLowerCase();
-    const matches = repositories.filter((repo) => [repo.name, repo.description, repo.language]
-      .some((value) => value?.toLowerCase().includes(query)));
-    const cards = document.createDocumentFragment();
-
-    for (const repo of matches) {
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = gitHub + '/' + encodeURIComponent(repo.name);
-      link.textContent = repo.name;
-      item.append(link);
-      if (repo.description) {
-        const description = document.createElement('p');
-        description.textContent = repo.description;
-        item.append(description);
-      }
-      const tags = [repo.language, repo.fork && 'Fork', repo.archived && 'Archived'].filter(Boolean);
-      if (tags.length) {
-        const info = document.createElement('small');
-        info.textContent = tags.join(' · ');
-        item.append(info);
-      }
-      cards.append(item);
+  function filterCards() {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const { item, keywords } of cards) {
+      const matches = terms.every((term) => keywords.includes(term));
+      if (item.hidden === matches) item.hidden = !matches;
+      if (matches) visible++;
     }
-
-    list.replaceChildren(cards);
-    status.textContent = query
-      ? numbers.format(matches.length) + ' of ' + numbers.format(repositories.length) + ' repositories · ' + source
-      : source;
+    status.textContent = visible === 0 && terms.length
+      ? 'No repositories match your search.'
+      : (terms.length ? numbers.format(visible) + ' of ' : '') + numbers.format(cards.length) +
+        (cards.length === 1 ? ' repository · ' : ' repositories · ') + source;
   }
-  search.addEventListener('input', render);
+  search.addEventListener('input', filterCards);
+
+  function buildCard(repo) {
+    const item = document.createElement('li');
+    const heading = document.createElement('h4');
+    const link = document.createElement('a');
+    link.href = gitHub + '/' + encodeURIComponent(repo.name);
+    link.textContent = repo.name;
+    heading.append(link);
+    item.append(heading);
+    if (repo.description) {
+      const description = document.createElement('p');
+      description.textContent = repo.description;
+      item.append(description);
+    }
+    const tags = [repo.language, repo.fork && 'Fork', repo.archived && 'Archived'].filter(Boolean);
+    if (tags.length) {
+      const info = document.createElement('small');
+      info.textContent = tags.join(' · ');
+      item.append(info);
+    }
+    return { item, keywords: [repo.name, repo.description, ...tags].join(' ').toLowerCase() };
+  }
 
   return (data, label) => {
-    repositories = data;
+    const nextSignature = JSON.stringify(data);
+    if (signature !== nextSignature) {
+      signature = nextSignature;
+      cards = data.map(buildCard);
+      list.replaceChildren(...cards.map(({ item }) => item));
+    }
     source = label;
     search.disabled = false;
-    total.textContent = numbers.format(repositories.length);
-    render();
+    total.textContent = numbers.format(cards.length);
+    filterCards();
   };
 }
 
-export function mountGitHubWork(section) {
+export function mountGitHubWork(section, requestSceneUpdate) {
   const calendarStatus = section.querySelector('#github-calendar-status');
   const showRepos = mountRepositoryList(section);
   let snapshot;
   const savedData = () => snapshot ??= readJSON(new URL('./portfolio-assets/github-snapshot.json', import.meta.url));
+  let rows = [];
+  let lastProgress;
+
+  function renderCalendar(contributions) {
+    rows = drawCalendar(section, contributions);
+    lastProgress = undefined;
+    requestSceneUpdate();
+  }
 
   async function loadCalendar() {
     try {
       const { data } = await readJSON(calendarURL);
       if (!data.contributions?.length) throw new Error('Calendar is empty');
-      drawCalendar(section, data.contributions);
+      renderCalendar(data.contributions);
       calendarStatus.textContent = 'Synced from GitHub’s public profile';
     } catch {
       try {
         const { data } = await savedData();
-        drawCalendar(section, data.contributions);
+        renderCalendar(data.contributions);
         calendarStatus.textContent = 'Saved activity · ' + dates.format(new Date(data.capturedAt));
       } catch {
         // Keep the GitHub profile link available if neither source loads.
@@ -147,9 +170,14 @@ export function mountGitHubWork(section) {
   }
 
   async function loadRepositories() {
+    let liveApplied = false;
+    savedData().then(({ data }) => {
+      if (!liveApplied) showRepos(data.repositories, 'Checking GitHub for updates');
+    }).catch(() => {});
     try {
       const repositories = await fetchRepositories();
-      showRepos(repositories, 'Synced from GitHub · Recently pushed first');
+      liveApplied = true;
+      showRepos(repositories, 'Synced from GitHub');
     } catch {
       try {
         const { data } = await savedData();
@@ -162,4 +190,15 @@ export function mountGitHubWork(section) {
 
   loadCalendar();
   loadRepositories();
+
+  return (progress) => {
+    if (!rows.length || progress === lastProgress) return;
+    lastProgress = progress;
+    for (const [index, row] of rows.entries()) {
+      const phase = Math.max(0, Math.min(1, (progress - index * .055) / .67));
+      const reveal = 1 - (1 - phase) ** 2;
+      row.style.opacity = (.27 + reveal * .73).toFixed(3);
+      row.style.transform = reveal === 1 ? 'none' : 'translateY(' + ((1 - reveal) * 14).toFixed(1) + 'px)';
+    }
+  };
 }
