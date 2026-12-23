@@ -1984,3 +1984,30 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
     to { transform: translateY(0); opacity: 1; }
   }
 }
+
+.repo-viewer {
+  width: min(690px, calc(100% - 26px));
+  height: fit-content;
+  max-height: calc(100dvh - 26px);
+}
+html:has(.repo-viewer[open]) { overflow: hidden; }
+.repo-viewer::backdrop { background: #050912df; backdrop-filter: none; }
+.repo-viewer .viewer-layout { height: auto; max-height: calc(100dvh - 28px); }
+.repo-viewer .viewer-content { grid-template-columns: minmax(0, 1fr); }
+.repo-viewer .viewer-close { min-width: 44px; min-height: 44px; }
+.repo-viewer .viewer-copy h2 { margin-top: 0; line-height: 1.02; overflow-wrap: anywhere; }
+.repo-viewer-name {
+  margin-top: 8px;
+  color: #adbfde;
+  font: 400 12px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.repo-viewer-description { margin-top: 7px; color: #edf3ff; line-height: 1.65; }
+.repo-viewer-stack-note { color: #adbfde; font-size: 13px; }
+.repo-viewer-stack-note:not(:empty) { margin-top: 7px; }
+.repo-viewer .viewer-actions { justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
+.repo-viewer .viewer-actions a[hidden], .repo-viewer .viewer-stack[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .repo-viewer[open]::backdrop { animation: repo-backdrop-in .24s ease-out; }
+  @keyframes repo-backdrop-in { from { opacity: 0; } }
+}

@@ -1,0 +1,671 @@
+{
+  "PORTFOLIO": {
+    "title": "Manav Nagpal’s Portfolio",
+    "overview": "An interactive portfolio with a 3D project reel, scroll-driven chapters, a GitHub contribution calendar, and a searchable repository catalog.",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WebGL",
+      "GitHub Pages"
+    ],
+    "languages": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  "manavnagpal08": {
+    "overview": "The GitHub profile README introduces Manav, highlights his projects, and links to his work and profiles."
+  },
+  "Smart-Store-Intelligence": {
+    "title": "SmartStore AI",
+    "overview": "Analyzes retail CCTV footage to detect operational issues such as long checkout queues, crowded aisles, and restricted-area entry. A dashboard surfaces incidents for store staff.",
+    "technologies": [
+      "Python",
+      "Java",
+      "React",
+      "Computer vision",
+      "Object tracking"
+    ],
+    "demo": "https://minitheft.vercel.app/live-monitoring",
+    "languages": [
+      "TypeScript",
+      "Python",
+      "Java",
+      "CSS",
+      "PowerShell",
+      "JavaScript"
+    ]
+  },
+  "blanket-run": {
+    "title": "RELAY · The Blanket Run",
+    "overview": "Helps volunteer coordinators match donated winter supplies to shelter requests and track reservations, pickups, and deliveries.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "DynamoDB",
+      "AWS Amplify"
+    ],
+    "demo": "https://blanket-run-1gobed.amplify.app/",
+    "languages": [
+      "TypeScript",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  "Hacker-rank-orchestarte-": {
+    "title": "HackerRank Orchestrate",
+    "overview": "A marketing-campaign challenge project that recommends where to spend remaining campaign budgets using performance evidence and completed A/B comparisons.",
+    "languages": [
+      "Python",
+      "TypeScript",
+      "CSS",
+      "PowerShell",
+      "Batchfile",
+      "HTML"
+    ]
+  },
+  "churn": {
+    "title": "CHURN//ZERO",
+    "overview": "An explainable customer churn workspace that supports individual risk predictions, decision-tree inspection, model evaluation, and batch scoring from spreadsheets.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "TypeScript"
+    ],
+    "languages": [
+      "TypeScript",
+      "Python",
+      "CSS",
+      "PowerShell",
+      "HTML",
+      "Dockerfile"
+    ]
+  },
+  "GRAPH": {
+    "overview": "Graph-database coursework with Cypher and Python assignments.",
+    "languages": [
+      "Cypher",
+      "Python"
+    ]
+  },
+  "Revenue-Cat": {
+    "languages": [
+      "TypeScript",
+      "Python",
+      "PLpgSQL",
+      "JavaScript",
+      "Kotlin"
+    ]
+  },
+  "razor-pay": {
+    "title": "BuyFlow",
+    "overview": "An AI commerce platform with a shopper storefront and merchant console. It uses cooperating agents to support buyer and merchant workflows.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "FastAPI",
+      "LangGraph",
+      "Razorpay"
+    ],
+    "languages": [
+      "TypeScript",
+      "Python",
+      "CSS",
+      "JavaScript",
+      "Mako",
+      "Dockerfile"
+    ]
+  },
+  "openswarm": {
+    "title": "VEILON",
+    "overview": "A multi-agent operations platform for predictive maintenance. It analyzes equipment data, explains potential failures, and drafts maintenance workflows.",
+    "technologies": [
+      "React",
+      "React Three Fiber",
+      "FastAPI"
+    ],
+    "languages": [
+      "TypeScript",
+      "CSS",
+      "JavaScript",
+      "HTML"
+    ]
+  },
+  "g-hack-": {
+    "languages": [
+      "Dart",
+      "TypeScript",
+      "C++",
+      "CMake",
+      "JavaScript",
+      "Swift"
+    ]
+  },
+  "dell-semni": {
+    "title": "VYOM AI · Dell semifinal",
+    "overview": "A version of VYOM AI focused on predicting hardware failures and explaining anomalies in IT device telemetry.",
+    "languages": [
+      "TypeScript",
+      "Jupyter Notebook",
+      "Python",
+      "JavaScript",
+      "CSS",
+      "Shell"
+    ]
+  },
+  "dell-final": {
+    "title": "VYOM AI",
+    "overview": "Monitors IT fleet telemetry to identify hardware failure risks. It explains anomalies and helps teams prioritize device maintenance.",
+    "technologies": [
+      "React",
+      "FastAPI",
+      "Python",
+      "scikit-learn",
+      "XGBoost",
+      "SQLite"
+    ],
+    "demo": "https://dell-final-master.vercel.app/",
+    "languages": [
+      "TypeScript",
+      "Jupyter Notebook",
+      "Python",
+      "JavaScript",
+      "CSS",
+      "Shell"
+    ]
+  },
+  "TRRR": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "delll-hackthon": {
+    "title": "VYOM AI · Dell hackathon",
+    "overview": "The hackathon repository for VYOM AI, a device monitoring and predictive maintenance project that identifies anomalies in fleet telemetry.",
+    "languages": [
+      "TypeScript",
+      "Python",
+      "CSS",
+      "JavaScript",
+      "Shell",
+      "Dockerfile"
+    ]
+  },
+  "hach-patranet": {
+    "title": "PATRANET · Local AI Engine",
+    "overview": "Extracts structured fields and tables from invoices and receipts using an offline document-processing pipeline.",
+    "technologies": [
+      "React",
+      "Vite",
+      "Python",
+      "FastAPI",
+      "EasyOCR",
+      "Llama 3.2"
+    ],
+    "languages": [
+      "TypeScript",
+      "Python",
+      "CSS",
+      "PowerShell",
+      "Rust",
+      "Batchfile"
+    ]
+  },
+  "ORDER-TRACKING-API-TEST": {
+    "title": "Order Status Tracker API",
+    "overview": "An Express API that returns mock order statuses so developers can test order lookup in AI agent workflows.",
+    "technologies": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "REST API"
+    ],
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
+  },
+  "PATRANET-FINAL": {
+    "title": "PATRANET · Document Processing Suite",
+    "overview": "A document-processing workspace that runs OCR on scanned files, extracts PDF tables, and formats the resulting data for spreadsheet export.",
+    "technologies": [
+      "Python",
+      "Streamlit",
+      "Tesseract OCR",
+      "OpenCV",
+      "pdfplumber",
+      "Pandas",
+      "Firebase"
+    ],
+    "languages": [
+      "Python"
+    ]
+  },
+  "hacky": {
+    "title": "Intelligent Document Processing",
+    "overview": "A hackathon project for turning document inputs into structured data, with an interactive Streamlit interface and Firebase integration.",
+    "technologies": [
+      "Python",
+      "Streamlit",
+      "Firebase"
+    ],
+    "languages": [
+      "Python"
+    ]
+  },
+  "100-days-of-machine-learning": {
+    "languages": [
+      "Jupyter Notebook",
+      "HTML",
+      "Python"
+    ]
+  },
+  "mg": {
+    "title": "EnviroTech Mail Proxy",
+    "overview": "A serverless email proxy for EnviroTech, deployed as an endpoint on Vercel.",
+    "technologies": [
+      "JavaScript",
+      "Vercel Serverless Functions"
+    ],
+    "languages": [
+      "JavaScript"
+    ]
+  },
+  "envmail": {
+    "languages": [
+      "JavaScript"
+    ]
+  },
+  "Inventory-and-Sales-Management-System": {
+    "title": "Inventory and Sales Management",
+    "overview": "A Flutter project for managing inventory and sales for a namkeen business.",
+    "technologies": [
+      "Flutter",
+      "Dart"
+    ],
+    "languages": [
+      "Dart",
+      "HTML",
+      "C++",
+      "CMake",
+      "Swift",
+      "C"
+    ]
+  },
+  "candi-flutter": {
+    "title": "ScreenerPro Campus TalentOS",
+    "overview": "A campus recruitment and placement app that brings candidate profiles, job listings, and placement workflows into one interface.",
+    "technologies": [
+      "Flutter",
+      "Dart",
+      "Firebase"
+    ],
+    "languages": [
+      "Dart"
+    ]
+  },
+  "hack-2rasksatantra": {
+    "title": "Rakshatantra AI",
+    "overview": "A safety-monitoring project that analyzes camera feeds with computer vision to detect hazards and surface alerts.",
+    "technologies": [
+      "OpenCV",
+      "YOLO",
+      "Computer vision"
+    ],
+    "demo": "https://safesphere-hack-2.web.app/",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
+  },
+  "CLEAR-CROWD": {
+    "title": "ClearCrowd AI",
+    "overview": "A crowd intelligence dashboard that visualizes crowd density and location data on a map.",
+    "technologies": [
+      "React",
+      "Vite",
+      "Microsoft Azure",
+      "Computer vision"
+    ],
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
+  },
+  "github-contribution-graph-action": {
+    "languages": [
+      "JavaScript",
+      "Dockerfile"
+    ]
+  },
+  "admin-02": {
+    "title": "Candidatescr Admin Data Studio",
+    "overview": "A Streamlit admin panel that seeds demonstration data into the Firestore collections used by the Candidatescr Flutter application.",
+    "technologies": [
+      "Python",
+      "Streamlit",
+      "Firestore"
+    ],
+    "languages": [
+      "Python"
+    ]
+  },
+  "EMAIL": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "CUSTOM-ERP-FOR-ENVIROTECH": {
+    "title": "EnviroTech ERP",
+    "overview": "A Flutter application for EnviroTech’s enterprise resource planning project.",
+    "technologies": [
+      "Flutter",
+      "Dart"
+    ],
+    "languages": [
+      "Dart",
+      "HTML",
+      "Kotlin"
+    ]
+  },
+  "wh-autom": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "demo2": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "desktop-version": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "payRol": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "Cyuu": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "support-tickets-1": {
+    "title": "Support Tickets Template",
+    "overview": "A reference app for creating, managing, and visualizing internal support tickets.",
+    "technologies": [
+      "Python",
+      "Streamlit"
+    ],
+    "languages": [
+      "Python"
+    ]
+  },
+  "chatbot": {
+    "title": "Chatbot Template",
+    "overview": "A Streamlit example for building a conversational interface backed by OpenAI’s GPT-3.5.",
+    "technologies": [
+      "Python",
+      "Streamlit",
+      "OpenAI API"
+    ],
+    "languages": [
+      "Python"
+    ]
+  },
+  "Tryied": {
+    "languages": [
+      "HTML",
+      "Python"
+    ]
+  },
+  "thy": {
+    "languages": [
+      "HTML",
+      "Python"
+    ]
+  },
+  "CHOCKO_MOKKO": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "g": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "jobee": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "prep": {
+    "languages": [
+      "Python",
+      "CSS"
+    ]
+  },
+  "srp2": {
+    "languages": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  "srp": {
+    "languages": [
+      "HTML",
+      "CSS"
+    ]
+  },
+  "orm": {
+    "languages": [
+      "Python",
+      "CSS"
+    ]
+  },
+  "checking": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "landingtrying": {
+    "languages": [
+      "Python",
+      "CSS"
+    ]
+  },
+  "datajfudksl": {
+    "languages": [
+      "Python",
+      "HTML"
+    ]
+  },
+  "senetaiama-": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "quizzs": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "data-science": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "keep-streamlit-alive": {
+    "overview": "A Python utility for periodically pinging a hosted Streamlit app.",
+    "technologies": [
+      "Python",
+      "GitHub Actions",
+      "Streamlit"
+    ],
+    "languages": [
+      "Python"
+    ]
+  },
+  "chat": {
+    "languages": [
+      "Python",
+      "HTML"
+    ]
+  },
+  "landing": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "proposal": {
+    "languages": [
+      "HTML",
+      "CSS"
+    ]
+  },
+  "support-tickets": {
+    "title": "Support Tickets Template",
+    "overview": "A reference app for creating, managing, and visualizing internal support tickets.",
+    "technologies": [
+      "Python",
+      "Streamlit"
+    ],
+    "languages": [
+      "Python"
+    ]
+  },
+  "screenerpro-keep-alive": {
+    "overview": "A scheduled keep-alive script for the hosted ScreenerPro app.",
+    "technologies": [
+      "Python",
+      "GitHub Actions"
+    ],
+    "languages": [
+      "Python"
+    ]
+  },
+  "candiate-": {
+    "languages": [
+      "Python",
+      "CSS"
+    ]
+  },
+  "screenerpro-certs": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "certification": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "screener-pro-certificates": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "cer": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "ScreenerPro": {
+    "title": "ScreenerPro",
+    "overview": "A recruiting tool that parses résumés, extracts candidate skills, matches applications against job descriptions, and presents screening analytics.",
+    "technologies": [
+      "Python",
+      "Streamlit",
+      "scikit-learn",
+      "Pandas",
+      "spaCy",
+      "Firebase"
+    ],
+    "demo": "https://candiatescr.web.app/",
+    "languages": [
+      "Python"
+    ]
+  },
+  "gh": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "abcd": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "TRYING": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "screener": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "resume": {
+    "languages": [
+      "Python"
+    ]
+  },
+  "PRK": {
+    "languages": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  "add": {
+    "languages": [
+      "HTML",
+      "JavaScript"
+    ]
+  },
+  "adminsrp": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "Event-Management-System": {
+    "languages": [
+      "HTML",
+      "Python"
+    ]
+  },
+  "birthday": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "flipclips": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "flipclip": {
+    "languages": [
+      "HTML"
+    ]
+  },
+  "flipclipgravity.github.co": {
+    "languages": [
+      "HTML"
+    ]
+  }
+}

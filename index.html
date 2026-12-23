@@ -632,6 +632,29 @@
       </footer>
     </div>
   </dialog>
+  <dialog class="project-viewer repo-viewer" id="repo-viewer" aria-labelledby="repo-viewer-title">
+    <div class="viewer-layout">
+      <header class="viewer-bar">
+        <p class="eyebrow">GitHub project</p>
+        <button class="viewer-close" type="button" aria-label="Close project details" autofocus>×</button>
+      </header>
+      <div class="viewer-content">
+        <div class="viewer-copy">
+          <h2 id="repo-viewer-title" dir="auto"></h2>
+          <p class="repo-viewer-name"></p>
+          <h3>What it does</h3>
+          <p class="repo-viewer-description" dir="auto" aria-live="polite"></p>
+          <h3>Tech stack</h3>
+          <ul class="viewer-stack" aria-label="Technologies used"></ul>
+          <p class="repo-viewer-stack-note"></p>
+        </div>
+      </div>
+      <footer class="viewer-actions">
+        <a class="button primary repo-viewer-repository" target="_blank" rel="noopener">View repository <span aria-hidden="true">↗</span></a>
+        <a class="button secondary repo-viewer-demo" target="_blank" rel="noopener" hidden>Live demo <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+  </dialog>
   <footer class="site-footer shell">
     <span>© <span id="year">2026</span> Manav Nagpal</span><a href="#top">Back to top ↑</a>
   </footer>

@@ -1,3 +1,5 @@
+import { mountGitHubProjectViewer } from './github-project-viewer.js';
+
 const account = 'manavnagpal08';
 const gitHub = 'https://github.com/' + account;
 const reposURL = 'https://api.github.com/users/' + account + '/repos?type=owner&sort=pushed&per_page=100';
@@ -22,8 +24,8 @@ async function fetchRepositories() {
     repositories.push(...data.filter((repo) => repo.private === false && repo.owner.login.toLowerCase() === account));
     url = links.match(/<(https:\/\/api\.github\.com\/[^>]+)>;\s*rel="next"/)?.[1];
   }
-  return repositories.map(({ name, description, language, fork, archived, pushed_at }) => ({
-    name, description, language, fork, archived, pushedAt: pushed_at,
+  return repositories.map(({ name, description, language, fork, archived, pushed_at, homepage }) => ({
+    name, description, language, fork, archived, pushedAt: pushed_at, homepage: homepage || null,
   }));
 }
 
@@ -82,6 +84,7 @@ function drawCalendar(section, contributions) {
 
 function mountRepositoryList(section) {
   const list = section.querySelector('.github-repo-list');
+  const openProject = mountGitHubProjectViewer(account);
   const search = section.querySelector('#github-repo-search');
   const language = section.querySelector('#github-repo-language');
   const sort = section.querySelector('#github-repo-sort');
@@ -154,6 +157,14 @@ function mountRepositoryList(section) {
     const link = document.createElement('a');
     link.href = gitHub + '/' + encodeURIComponent(repo.name);
     link.textContent = repo.name;
+    if (openProject) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        openProject(repo, link);
+      });
+    }
     heading.append(link);
     item.append(heading);
     if (repo.description) {
