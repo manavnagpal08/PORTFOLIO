@@ -52,7 +52,7 @@ function drawCalendar(section, contributions) {
 
     const month = date.getUTCMonth();
     if (month !== previousMonth) {
-      if (week >= 3 || index === 0) {
+      if (index > 0 || date.getUTCDate() <= 20) {
         const label = document.createElement('span');
         label.style.gridColumn = Math.min(week, weeks - 2) + ' / span 3';
         label.textContent = months.format(date);
