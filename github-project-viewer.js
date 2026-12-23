@@ -1,5 +1,12 @@
 const catalogUrl = new URL('./portfolio-assets/github-project-notes.json', import.meta.url);
 const missingOverview = 'A project overview isn’t available here. Open the repository on GitHub to explore the source files.';
+let notes;
+
+export function loadProjectNotes() {
+  notes ??= fetch(catalogUrl, { signal: AbortSignal.timeout(4500) })
+    .then((response) => response.ok ? response.json() : {}).catch(() => ({}));
+  return notes;
+}
 
 function demoURL(value) {
   if (!value) return '';
@@ -50,7 +57,6 @@ export function mountGitHubProjectViewer(account) {
   const content = dialog.querySelector('.viewer-content');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const readmes = new Map();
-  let notes;
   let opener;
   let request;
   let closing;
@@ -134,9 +140,7 @@ export function mountGitHubProjectViewer(account) {
     dialog.showModal();
     content.scrollTop = 0;
 
-    notes ??= fetch(catalogUrl, { signal: AbortSignal.timeout(4500) })
-      .then((response) => response.ok ? response.json() : {}).catch(() => ({}));
-    const catalog = await notes;
+    const catalog = await loadProjectNotes();
     if (signal.aborted) return;
     const project = Object.hasOwn(catalog, repo.name) ? catalog[repo.name] : {};
     title.textContent = project.title || repo.name;

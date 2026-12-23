@@ -1421,9 +1421,40 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 }
 
 /* Responsive navigation */
-.nav-toggle, .menu-resume { display: none; }
-.site-header nav { gap: clamp(14px, 2.25vw, 34px); }
-@media (max-width: 820px) {
+.nav-toggle { display: none; }
+.site-header { background: #0b1120f5; border-bottom-color: #304364; }
+.site-header .nav { gap: 18px; }
+.site-header .brand { font-size: 17px; }
+.site-header .monogram { background: linear-gradient(145deg, #253f71, #142543); border-color: #5874af; }
+.site-header nav { gap: clamp(1px, .55vw, 9px); }
+.site-header nav a {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding-inline: clamp(7px, .85vw, 12px);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.site-header nav a:is(:hover, :focus-visible, [aria-current]) { background: #1b2a46; color: #e0ebff; }
+.site-header .nav-resume {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  border-color: #90abe1;
+  background: #b8ccfa;
+  color: #0d1933;
+  font-weight: 700;
+}
+.site-header .nav-resume:hover { background: #d5e3ff; }
+.site-header .nav-resume span { color: inherit; }
+@media (max-width: 420px) {
+  .site-header .brand { gap: 6px; font-size: 14px; }
+  .site-header .monogram { width: 28px; height: 28px; }
+  .site-header .nav-resume { padding-inline: 8px; }
+  .site-header .nav-resume span { display: none; }
+  .site-header.has-menu .nav-toggle { gap: 6px; padding-inline: 8px; font-size: 13px; }
+}
+@media (max-width: 960px) {
   .site-header .nav {
     position: relative;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1439,11 +1470,11 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
     flex-wrap: wrap;
     gap: 8px 14px;
   }
-  .nav-resume { grid-column: 2; grid-row: 1; }
-  .has-menu .nav-resume { display: none; }
+  .site-header .nav-resume { grid-column: 2; grid-row: 1; }
+  .site-header.has-menu .nav { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 10px; }
   .has-menu .nav-toggle {
     display: inline-flex;
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1;
     align-items: center;
     gap: 9px;
@@ -1492,7 +1523,7 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
     box-shadow: 0 12px 30px #0008;
   }
   .has-menu .nav-toggle[aria-expanded="true"] + nav { display: flex; }
-  .has-menu nav a, .has-menu .menu-resume {
+  .has-menu nav a {
     display: flex;
     flex: 0 0 auto;
     align-items: center;

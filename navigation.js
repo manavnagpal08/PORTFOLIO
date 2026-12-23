@@ -1,7 +1,8 @@
 export function mountNavigation(header) {
   const toggle = header.querySelector('.nav-toggle');
   const menu = header.querySelector('#main-navigation');
-  const compact = matchMedia('(max-width: 820px)');
+  const compact = matchMedia('(max-width: 960px)');
+  const sectionLinks = new Map(Array.from(menu.querySelectorAll('a[href^="#"]'), (link) => [link.hash.slice(1), link]));
   header.classList.add('has-menu');
   toggle.hidden = false;
 
@@ -37,4 +38,16 @@ export function mountNavigation(header) {
   });
 
   compact.addEventListener('change', () => setOpen(false));
+
+  let activeLink;
+  const currentSection = new IntersectionObserver((entries) => {
+    const visible = entries.find((entry) => entry.isIntersecting);
+    if (!visible) return;
+    activeLink?.removeAttribute('aria-current');
+    activeLink = sectionLinks.get(visible.target.id);
+    activeLink?.setAttribute('aria-current', 'location');
+  }, { rootMargin: '-24% 0px -60% 0px' });
+
+  for (const id of sectionLinks.keys()) currentSection.observe(document.getElementById(id));
+  currentSection.observe(document.querySelector('.feature'));
 }

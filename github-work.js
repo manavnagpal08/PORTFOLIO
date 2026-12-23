@@ -1,4 +1,4 @@
-import { mountGitHubProjectViewer } from './github-project-viewer.js';
+import { loadProjectNotes, mountGitHubProjectViewer } from './github-project-viewer.js';
 
 const account = 'manavnagpal08';
 const gitHub = 'https://github.com/' + account;
@@ -9,6 +9,11 @@ const months = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' }
 const dates = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
 const names = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 const unspecifiedLanguage = 'no-language';
+const selectedProjects = new Set([
+  'Smart-Store-Intelligence', 'blanket-run', 'Hacker-rank-orchestarte-', 'churn',
+  'razor-pay', 'openswarm', 'dell-final', 'PATRANET-FINAL', 'hack-2rasksatantra',
+  'CLEAR-CROWD', 'ScreenerPro', 'candi-flutter',
+]);
 
 async function readJSON(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(6500) });
@@ -140,7 +145,7 @@ function mountRepositoryList(section) {
   function orderCards() {
     const ordered = [...cards];
     if (sort.value === 'name') {
-      ordered.sort((a, b) => names.compare(a.repo.name, b.repo.name));
+      ordered.sort((a, b) => names.compare(a.title, b.title));
     } else {
       ordered.sort((a, b) => (b.repo.pushedAt ?? '').localeCompare(a.repo.pushedAt ?? ''));
     }
@@ -151,12 +156,14 @@ function mountRepositoryList(section) {
   language.addEventListener('change', filterCards);
   sort.addEventListener('change', orderCards);
 
-  function buildCard(repo) {
+  function buildCard(repo, project) {
+    const title = project?.title || repo.name;
+    const overview = project?.overview || repo.description;
     const item = document.createElement('li');
     const heading = document.createElement('h4');
     const link = document.createElement('a');
     link.href = gitHub + '/' + encodeURIComponent(repo.name);
-    link.textContent = repo.name;
+    link.textContent = title;
     if (openProject) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', (event) => {
@@ -167,9 +174,9 @@ function mountRepositoryList(section) {
     }
     heading.append(link);
     item.append(heading);
-    if (repo.description) {
+    if (overview) {
       const description = document.createElement('p');
-      description.textContent = repo.description;
+      description.textContent = overview;
       item.append(description);
     }
     const tags = [repo.language, repo.fork && 'Fork', repo.archived && 'Archived'].filter(Boolean);
@@ -189,15 +196,16 @@ function mountRepositoryList(section) {
       }
       item.append(info);
     }
-    return { item, repo, keywords: [repo.name, repo.description, ...tags].join(' ').toLowerCase() };
+    return { item, repo, title, keywords: [title, repo.name, overview, ...tags, ...(project?.technologies ?? [])].join(' ').toLowerCase() };
   }
 
-  return (data, label) => {
+  return (data, label, catalog) => {
+    data = data.filter(({ name, fork, archived }) => selectedProjects.has(name) && !fork && !archived);
     const nextSignature = JSON.stringify(data);
     if (signature !== nextSignature) {
       signature = nextSignature;
       revealObserver.disconnect();
-      cards = data.map(buildCard);
+      cards = data.map((repo) => buildCard(repo, catalog[repo.name]));
       list.replaceChildren();
       updateLanguages();
       orderCards();
@@ -245,17 +253,18 @@ export function mountGitHubWork(section, requestSceneUpdate) {
 
   async function loadRepositories() {
     let liveApplied = false;
-    savedData().then(({ data }) => {
-      if (!liveApplied) showRepos(data.repositories, 'Checking GitHub for updates');
+    const projectNotes = loadProjectNotes();
+    Promise.all([savedData(), projectNotes]).then(([{ data }, catalog]) => {
+      if (!liveApplied) showRepos(data.repositories, 'Checking GitHub for updates', catalog);
     }).catch(() => {});
     try {
-      const repositories = await fetchRepositories();
+      const [repositories, catalog] = await Promise.all([fetchRepositories(), projectNotes]);
       liveApplied = true;
-      showRepos(repositories, 'Synced from GitHub');
+      showRepos(repositories, 'Synced from GitHub', catalog);
     } catch {
       try {
         const { data } = await savedData();
-        showRepos(data.repositories, 'Saved list · ' + dates.format(new Date(data.capturedAt)));
+        showRepos(data.repositories, 'Saved list · ' + dates.format(new Date(data.capturedAt)), await projectNotes);
       } catch {
         // Keep the GitHub repositories link available if neither source loads.
       }
