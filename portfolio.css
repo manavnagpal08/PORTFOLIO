@@ -1773,3 +1773,153 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   .project-viewer::backdrop { backdrop-filter: none; }
   .scroll-scenes .door-glimpse { filter: none; mix-blend-mode: normal; }
 }
+
+.github-work {
+  padding-block: clamp(46px, 8vw, 104px);
+}
+.github-work-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 32px;
+  margin-bottom: 26px;
+}
+.github-work h2 { font-size: clamp(43px, 6vw, 78px); }
+.github-work h3 { margin: 0; font-size: clamp(17px, 2vw, 21px); letter-spacing: -.02em; }
+.github-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+.featured-index { margin-bottom: 20px; }
+.featured-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.featured-index li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 6px 14px;
+  border: 1px solid #334b71;
+  border-radius: 8px;
+  color: #dce7ff;
+  font-size: 14px;
+}
+.featured-index li a:hover,
+.featured-index li a:focus-visible { background: #192e50; }
+.github-panel {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #263550;
+  border-radius: 16px;
+  background: #101828;
+}
+.github-panel + .github-panel { margin-top: 12px; }
+.github-meta { margin: 0; color: #aab9d0; font-size: 13px; }
+.github-calendar {
+  margin-top: 14px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4c658b #131f34;
+}
+.github-months,
+.github-days {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(8px, 1fr));
+  gap: 3px;
+}
+.github-months {
+  margin-bottom: 5px;
+  color: #aab9d0;
+  font-size: 11px;
+}
+.github-days span,
+.github-legend i {
+  aspect-ratio: 1;
+  border-radius: 20%;
+  background: #22314b;
+}
+.github-days [data-level="1"], .github-legend [data-level="1"] { background: #244c72; }
+.github-days [data-level="2"], .github-legend [data-level="2"] { background: #3479a9; }
+.github-days [data-level="3"], .github-legend [data-level="3"] { background: #62b1dc; }
+.github-days [data-level="4"], .github-legend [data-level="4"] { background: #a5dbf6; }
+.github-days span:hover { outline: 1px solid #edf5ff; outline-offset: -1px; }
+.github-calendar-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 10px;
+}
+.github-legend:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #aab9d0;
+}
+.github-legend i { width: 10px; }
+.github-repos summary {
+  min-height: 42px;
+  width: auto;
+  padding-block: 8px;
+  font-size: 16px;
+}
+.github-repos:not([open]) { padding-block: 6px; }
+#github-repo-total { color: #aab9d0; margin-inline-start: 6px; }
+.github-repos-tools {
+  display: grid;
+  gap: 6px;
+  max-width: 420px;
+  margin-block: 8px 14px;
+  color: #c8d6ef;
+  font-size: 13px;
+}
+.github-repos input {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #456089;
+  border-radius: 7px;
+  background: #0a1120;
+  color: #edf5ff;
+  font: inherit;
+  font-size: 16px;
+}
+.github-repo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 9px;
+  list-style: none;
+  padding: 0;
+  margin: 13px 0 0;
+}
+.github-repo-list:empty { display: none; }
+.github-repo-list li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #2b3e5f;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.github-repo-list a {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  color: #c2d6ff;
+  font-weight: 600;
+}
+.github-repo-list a:hover { text-decoration: underline; }
+.github-repo-list p, .github-repo-list small { margin: 0; color: #aab9d0; font-size: 13px; }

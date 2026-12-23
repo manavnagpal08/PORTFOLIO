@@ -195,6 +195,27 @@ reel.addEventListener('keydown', (event) => {
   stepReel(event.key === 'ArrowLeft' ? -1 : 1);
 });
 
+const githubWork = document.querySelector('.github-work');
+githubWork.querySelector('.featured-index').addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const index = projects.findIndex((project) => '#' + project.id === link.hash);
+  if (index < 0) return;
+  event.preventDefault();
+  reel.focus({ preventScroll: true });
+  if (reducedMotion.matches) reel.scrollIntoView({ block: 'center', behavior: 'instant' });
+  goToProject(index);
+});
+
+const githubObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  githubObserver.disconnect();
+  import('./github-work.js')
+    .then(({ mountGitHubWork }) => mountGitHubWork(githubWork))
+    .catch((error) => console.warn('GitHub section unavailable:', error.message));
+}, { rootMargin: '360px 0px' });
+githubObserver.observe(githubWork);
+
 const toolkit = document.querySelector('.skill-objects');
 
 const work = document.querySelector('.work');
