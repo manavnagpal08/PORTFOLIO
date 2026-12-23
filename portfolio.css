@@ -1,3 +1,9 @@
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 500 600; font-display: swap; src: url("portfolio-assets/fonts/newsreader-latin.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 500; font-display: swap; src: url("portfolio-assets/fonts/newsreader-italic-latin.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("portfolio-assets/fonts/dm-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("portfolio-assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("portfolio-assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2"); }
+
 :root {
   color-scheme: dark;
   --bg: #080c15;
@@ -146,7 +152,6 @@ details p { padding-top: 9px; }
   opacity: calc(.12 + var(--about-portrait, 0) * .88);
 }
 .scroll-scenes .profile-frame {
-  clip-path: inset(calc((1 - var(--about-portrait, 0)) * 16%) calc((1 - var(--about-portrait, 0)) * 11%) 0 round 48% 48% 12px 12px / 40% 40% 12px 12px);
   transform: perspective(900px) translateY(calc((1 - var(--about-portrait, 0)) * 29px))
     rotateY(calc((1 - var(--about-portrait, 0)) * -12deg))
     scale(calc(.90 + var(--about-portrait, 0) * .10));
@@ -316,8 +321,17 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   color: #10213f;
   font: 700 clamp(12px, 1.15vw, 16px) "DM Sans", sans-serif;
   background: radial-gradient(circle at 32% 25%, var(--orb-light), var(--orb-mid) 56%, var(--orb-edge) 100%);
-  box-shadow: inset -4px -7px 14px #0c193c38, 0 3px 14px rgb(var(--orb-glow) / calc(.16 + var(--sphere-light, 0) * .28));
+  box-shadow: inset -4px -7px 14px #0c193c38, 0 3px 14px rgb(var(--orb-glow) / .16);
   transition: transform .2s ease-out;
+}
+.skill-objects li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 2px 18px rgb(var(--orb-glow) / .44);
+  opacity: var(--sphere-light, 0);
+  pointer-events: none;
 }
 .skill-objects li[data-skill="ml"] {
   --orb-glow: 92 156 255;
@@ -469,7 +483,8 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 .resume-art .demo-paper { inset: 0 54% 0 4%; overflow: clip; background: linear-gradient(135deg, #e4edff, #7d9edc); }
 .resume-art .demo-paper i { background: #203c6d88; }
 .resume-art .demo-panel { inset: 20% 0 5% 45%; }
-.scan-line { position: absolute; inset: 39% 0 auto; height: 2px; background: #fff; box-shadow: 0 0 18px 4px #cde5ff; }
+.scan-line { position: absolute; inset: 0; transform: translateY(39%); }
+.scan-line::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: #fff; box-shadow: 0 0 18px 4px #cde5ff; }
 .claim-art .demo-panel { inset: 11% 47% 20% 0; }
 .claim-art .evidence { inset: 30% 0 3% 52%; background: linear-gradient(140deg,#40568d,#1b2d58); }
 .evidence-link { position: absolute; top: 48%; left: 37%; width: 30%; border-top: 2px dashed #adcaff; transform: rotate(18deg); }
@@ -488,7 +503,7 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
 .map-art .demo-panel { inset: 43% 0 10% 58%; background: linear-gradient(140deg,#305970,#172b45); }
 .map-art .demo-panel span i { width: 24px; height: 4px; border-radius: 3px; background: linear-gradient(90deg,#6dbbf9,#f4d9a3); }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes scan-document { from { top: 12%; } to { top: 88%; } }
+  @keyframes scan-document { from { transform: translateY(12%); } to { transform: translateY(88%); } }
   @keyframes screen-hover { 50% { translate: 0 -13px; } }
   @keyframes orbit-tilt { 50% { rotate: 5deg; } }
   .project-reel .scan-line { animation: scan-document 2.2s ease-in-out infinite alternate paused; }
@@ -1752,4 +1767,9 @@ h2 { margin-top: 10px; font-size: clamp(52px, 6.5vw, 100px); line-height: .94; }
   .scene-bridge { height: clamp(38px, 8svh, 68px); }
   .scroll-scenes [data-scene-intro] { translate: 0 calc((1 - var(--scene-arrival, 1)) * 12px); }
   .scroll-scenes [data-scene-intro]:focus-within { translate: none; }
+}
+@media (pointer: coarse) {
+  .site-header { background: #0a101d; backdrop-filter: none; }
+  .project-viewer::backdrop { backdrop-filter: none; }
+  .scroll-scenes .door-glimpse { filter: none; mix-blend-mode: normal; }
 }

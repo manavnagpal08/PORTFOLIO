@@ -11,15 +11,21 @@ export function mountSceneTransitions(main) {
   }));
   const soften = (progress) => progress * progress * (3 - 2 * progress);
 
-  return () => {
-    const viewport = window.innerHeight;
-    const remaining = document.documentElement.scrollHeight - window.scrollY - viewport;
-    const frames = transitions.map(({ bridge }) => bridge.getBoundingClientRect());
-    for (const [index, transition] of transitions.entries()) {
-      const { bridge, heading } = transition;
-      const bounds = frames[index];
-      const traveled = viewport * .94 - bounds.top;
-      const travel = Math.max(1, Math.min(viewport * .83 + bounds.height, traveled + remaining));
+  function measure(y) {
+    for (const transition of transitions) {
+      const { top, height } = transition.bridge.getBoundingClientRect();
+      transition.top = top + y;
+      transition.height = height;
+    }
+  }
+
+  function draw(y, viewport, pageHeight) {
+    const remaining = pageHeight - y - viewport;
+    for (const transition of transitions) {
+      const { bridge, heading, height } = transition;
+      const top = transition.top - y;
+      const traveled = viewport * .94 - top;
+      const travel = Math.max(1, Math.min(viewport * .83 + height, traveled + remaining));
       const position = limit(traveled / travel);
       if (position !== transition.previous) {
         transition.previous = position;
@@ -28,14 +34,15 @@ export function mountSceneTransitions(main) {
       }
       if (!heading) continue;
 
-      // The incoming chapter starts to settle just after its seam enters view.
-      const arrival = soften(limit((viewport * .84 - bounds.bottom) / (viewport * .50)));
+      const arrival = soften(limit((viewport * .84 - top - height) / (viewport * .50)));
       if (arrival !== transition.previousHeading) {
         transition.previousHeading = arrival;
         heading.style.setProperty('--scene-arrival', arrival.toFixed(3));
       }
     }
-  };
+  }
+
+  return { measure, draw };
 }
 
 function keepInTray(ball, width, height) {
@@ -127,6 +134,7 @@ export function mountToolkit(tray, requestUpdate, reducedMotion) {
   const example = display.querySelector('.toolkit-readout-example');
   let positions;
   let geometry;
+  let needsMeasure = true;
   let previousFrame = -1;
   let selected;
 
@@ -195,13 +203,16 @@ export function mountToolkit(tray, requestUpdate, reducedMotion) {
 
   const observer = new ResizeObserver(() => {
     if (!tray.closest('.scroll-scenes')) return;
-    measure();
+    needsMeasure = true;
     requestUpdate();
   });
   observer.observe(tray);
 
   return (progress) => {
-    if (!positions) measure();
+    if (needsMeasure) {
+      measure();
+      needsMeasure = false;
+    }
     if (!positions) return;
     const playhead = limit(progress / .77) * (frameCount - 1);
     if (previousFrame === playhead) return;
@@ -237,12 +248,19 @@ export function mountAbout(section) {
   const track = (viewport, top, start, end) => stage((viewport * start - top) / (viewport * (start - end)));
   let previousPortrait = -1;
   let previousCopy = -1;
+  let tops = [];
 
-  return (doorwayProgress, motion = true) => {
+  function measure(y) {
+    tops = [portrait, copy, ...facts.map(({ element }) => element)]
+      .map((element) => element.getBoundingClientRect().top + y);
+  }
+
+  function draw(doorwayProgress, motion = true) {
     const viewport = window.innerHeight;
+    const y = window.scrollY;
     const handoff = motion ? stage((doorwayProgress - .71) / .20) : 1;
-    const portraitProgress = motion ? handoff * track(viewport, portrait.getBoundingClientRect().top, .93, .53) : 1;
-    const copyProgress = motion ? Math.min(stage((portraitProgress - .12) / .88), track(viewport, copy.getBoundingClientRect().top, .87, .49)) : 1;
+    const portraitProgress = motion ? handoff * track(viewport, tops[0] - y, .93, .53) : 1;
+    const copyProgress = motion ? Math.min(stage((portraitProgress - .12) / .88), track(viewport, tops[1] - y, .87, .49)) : 1;
     const statsProgress = stage((copyProgress - .23) / .77);
     if (portraitProgress !== previousPortrait) {
       section.style.setProperty('--about-portrait', portraitProgress.toFixed(3));
@@ -255,16 +273,17 @@ export function mountAbout(section) {
 
     for (let index = 0; index < facts.length; index++) {
       const { element, counter, value } = facts[index];
-      const amount = motion
-        ? Math.min(statsProgress, track(viewport, element.getBoundingClientRect().top, .95 - index * .045, .70 - index * .045))
-        : 1;
-      element.style.setProperty('--stat-reveal', amount.toFixed(3));
+      const amount = motion ? Math.min(statsProgress, track(viewport, tops[index + 2] - y, .95 - index * .045, .70 - index * .045)) : 1;
+      const reveal = amount.toFixed(3);
+      if (element.style.getPropertyValue('--stat-reveal') !== reveal) element.style.setProperty('--stat-reveal', reveal);
       if (counter) {
         const text = (value * amount).toFixed(Number.isInteger(value) ? 0 : 1);
         if (counter.textContent !== text) counter.textContent = text;
       }
     }
-  };
+  }
+
+  return { measure, draw };
 }
 
 export function mountJourney(section) {
@@ -278,15 +297,25 @@ export function mountJourney(section) {
   const compact = matchMedia('(max-width: 760px)');
   const cardOffsets = milestones.map(() => null);
   let current = -1;
+  let timelineTop = 0;
+  let stops = [];
+  let previousAngle = '';
+  let previousProgress = '';
 
-  return (motion = true) => {
+  function measure(y) {
+    const bounds = timeline.getBoundingClientRect();
+    timelineTop = bounds.top + y;
+    stops = milestones.map((milestone) => milestone.offsetTop + milestone.offsetHeight / 2);
+    timeline.style.setProperty('--rail-start', stops[0] + 'px');
+    timeline.style.setProperty('--rail-end', Math.max(0, bounds.height - stops.at(-1)) + 'px');
+  }
+
+  function draw(motion = true) {
     const viewport = window.innerHeight;
     const line = compact.matches
       ? Math.max(viewport * .54, Math.min(viewport * .75, panel.getBoundingClientRect().bottom + 56))
       : viewport * .55;
-    const bounds = timeline.getBoundingClientRect();
-    const axis = line - bounds.top;
-    const stops = milestones.map((milestone) => milestone.offsetTop + milestone.offsetHeight / 2);
+    const axis = line - timelineTop + window.scrollY;
 
     let progress = 0;
     for (let index = 1; index < stops.length; index++) {
@@ -294,10 +323,16 @@ export function mountJourney(section) {
     }
 
     if (motion) {
-      section.style.setProperty('--journey-angle', (progress / (stops.length - 1)) * 270 + 'deg');
-      timeline.style.setProperty('--rail-start', stops[0] + 'px');
-      timeline.style.setProperty('--rail-end', Math.max(0, bounds.height - stops.at(-1)) + 'px');
-      timeline.style.setProperty('--rail-progress', limit((axis - stops[0]) / (stops.at(-1) - stops[0])));
+      const angle = (progress / (stops.length - 1) * 270).toFixed(1);
+      const railProgress = limit((axis - stops[0]) / (stops.at(-1) - stops[0])).toFixed(3);
+      if (angle !== previousAngle) {
+        section.style.setProperty('--journey-angle', angle + 'deg');
+        previousAngle = angle;
+      }
+      if (railProgress !== previousProgress) {
+        timeline.style.setProperty('--rail-progress', railProgress);
+        previousProgress = railProgress;
+      }
       milestones.forEach((milestone, index) => {
         const offset = Math.max(-1, Math.min(1, (stops[index] - axis) / (viewport * .4))).toFixed(3);
         if (offset === cardOffsets[index]) return;
@@ -326,7 +361,9 @@ export function mountJourney(section) {
         ], { duration: 180, easing: 'ease-out' });
       }
     }
-  };
+  }
+
+  return { measure, draw };
 }
 
 export function mountRecognition(section) {
@@ -347,22 +384,29 @@ export function mountRecognition(section) {
   const pad = (number) => String(number).padStart(2, '0');
   let activeRow;
   let previousTurn;
+  let frames = [];
 
-  return (motion = true) => {
-    const line = window.innerHeight * .73;
+  function measure(y) {
+    frames = chapters.map((chapter) => {
+      const top = chapter.list.getBoundingClientRect().top + y;
+      return chapter.rows.map((row) => ({ top: top + row.offsetTop, height: row.offsetHeight }));
+    });
+  }
+
+  function draw(motion = true) {
+    const line = window.innerHeight * .73 + window.scrollY;
     let active = { label: 'Certificates & awards', count: allRows, total: allRows, turn: 360 };
     let highlighted;
 
     if (motion) {
       active = { label: chapters[0].label, count: 0, total: chapters[0].rows.length, turn: 0 };
-      for (const chapter of chapters) {
-        const top = chapter.list.getBoundingClientRect().top;
+      for (const [chapterIndex, chapter] of chapters.entries()) {
         let revealed = 0;
         let progress = 0;
 
         chapter.rows.forEach((row, index) => {
-          const distance = line - top - row.offsetTop;
-          const amount = Number(limit(distance / Math.min(68, row.offsetHeight * .75)).toFixed(3));
+          const { top, height } = frames[chapterIndex][index];
+          const amount = Number(limit((line - top) / Math.min(68, height * .75)).toFixed(3));
           if (amount !== chapter.progress[index]) {
             chapter.progress[index] = amount;
             row.style.setProperty('--record-reveal', amount);
@@ -404,7 +448,9 @@ export function mountRecognition(section) {
         ], { duration: 150, easing: 'ease-out' });
       }
     }
-  };
+  }
+
+  return { measure, draw };
 }
 
 export function mountClosing(section) {
@@ -413,6 +459,8 @@ export function mountClosing(section) {
   const status = section.querySelector('.contact-status');
   const links = [...section.querySelectorAll('.contact-links li')];
   let progress = -1;
+  let sceneTop = 0;
+  let sceneHeight = 0;
 
   function reveal(value, start, end) {
     const phase = limit((value - start) / (end - start));
@@ -431,10 +479,16 @@ export function mountClosing(section) {
     });
   }
 
-  return (motion = true) => {
+  function measure(y) {
+    const { top, height } = section.getBoundingClientRect();
+    sceneTop = top + y;
+    sceneHeight = height;
+  }
+
+  function draw(motion = true) {
     const viewport = window.innerHeight;
-    const top = section.getBoundingClientRect().top;
-    const travel = Math.min(viewport * .81, section.offsetHeight * .92);
+    const top = sceneTop - window.scrollY;
+    const travel = Math.min(viewport * .81, sceneHeight * .92);
     const next = motion ? limit((viewport * .95 - top) / Math.max(1, travel)) : 1;
     if (next === progress) return;
     progress = next;
@@ -445,5 +499,7 @@ export function mountClosing(section) {
       const start = .57 + index * .10;
       link.style.setProperty('--closing-link', reveal(progress, start, start + .22));
     });
-  };
+  }
+
+  return { measure, draw };
 }
