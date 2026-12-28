@@ -201,7 +201,7 @@ let drawGitHubCalendar;
 let githubReady;
 let githubLoading;
 let pendingChapter;
-const chaptersAfterGitHub = ['#skills', '#journey', '#recognition', '#contact'];
+const chaptersAfterGitHub = ['#intro', '#about', '#skills', '#journey', '#recognition', '#contact'];
 githubWork.querySelector('.featured-index').addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
