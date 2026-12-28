@@ -169,6 +169,7 @@ export function mountHeroSculpture(canvas, reducedMotion, coarsePointer) {
   if (render) {
     let frame = 0;
     let visible = false;
+    let paused = false;
     let elapsed = 0;
     let previous = 0;
     let lastDraw = 0;
@@ -199,7 +200,7 @@ export function mountHeroSculpture(canvas, reducedMotion, coarsePointer) {
       cancelAnimationFrame(frame);
       frame = 0;
       previous = 0;
-      if (visible && !document.hidden && render) frame = requestAnimationFrame(draw);
+      if (visible && !paused && !document.hidden && render) frame = requestAnimationFrame(draw);
     }
 
     const scene = canvas.closest('.hero-studio');
@@ -231,5 +232,10 @@ export function mountHeroSculpture(canvas, reducedMotion, coarsePointer) {
       render = createRenderer(canvas, coarsePointer);
       update();
     });
+    return (next) => {
+      if (paused === next) return;
+      paused = next;
+      update();
+    };
   }
 }

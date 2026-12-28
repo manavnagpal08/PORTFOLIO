@@ -1,5 +1,6 @@
 import { mountProjectViewer } from './project-viewer.js';
 import { mountNavigation } from './navigation.js';
+import { mountHeroFlight } from './hero-flight.js';
 import { mountAbout, mountClosing, mountJourney, mountRecognition, mountSceneTransitions, mountToolkit } from './chapters-motion.js';
 
 const canvas = document.querySelector('#sculpture');
@@ -24,6 +25,7 @@ for (const visual of document.querySelectorAll('.project-visual')) {
 
 let canvasVisible = false;
 let heroQueued = false;
+let pauseSculpture;
 function queueHeroSculpture() {
   if (heroQueued || !canvasVisible || reducedMotion.matches) return;
   heroQueued = true;
@@ -35,7 +37,10 @@ function queueHeroSculpture() {
     sculptureObserver.disconnect();
     reducedMotion.removeEventListener('change', queueHeroSculpture);
     import('./hero-renderer.js')
-      .then(({ mountHeroSculpture }) => mountHeroSculpture(canvas, reducedMotion, coarsePointer))
+      .then(({ mountHeroSculpture }) => {
+        pauseSculpture = mountHeroSculpture(canvas, reducedMotion, coarsePointer);
+        pauseSculpture?.(previousHero > .12);
+      })
       .catch((error) => console.warn('3D hero unavailable:', error.message));
   };
   if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 1000 });
@@ -63,6 +68,7 @@ door.addEventListener('click', (event) => {
 
 const studio = document.querySelector('.hero-studio');
 const heroScene = studio.closest('.hero');
+const heroFlight = mountHeroFlight(heroScene, studio, reducedMotion);
 studio.addEventListener('pointermove', (event) => {
   if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
   const bounds = studio.getBoundingClientRect();
@@ -296,10 +302,13 @@ let previousReel = -1;
 let camera;
 
 function updateHero(scene, y) {
-  const heroProgress = clamp((stickyTop + y - scene.top) / (scene.height * .76));
+  const heroProgress = sceneProgress(scene, y);
   if (heroProgress !== previousHero) {
     previousHero = heroProgress;
     studio.style.setProperty('--hero-progress', (1 - (1 - heroProgress) ** 2).toFixed(4));
+    studio.classList.toggle('flight-in-progress', heroProgress > .12);
+    pauseSculpture?.(heroProgress > .12);
+    heroFlight.draw(heroProgress);
   }
 }
 
@@ -331,7 +340,7 @@ function updateWork(progress) {
 }
 
 const scenes = [
-  { section: heroScene, draw: updateHero },
+  { section: heroScene.closest('.feature'), stage: heroScene, draw: updateHero },
   { section: portal, stage: portalStage, draw: (scene, y) => updateDoor(sceneProgress(scene, y)) },
   { section: about, draw: (_scene, _y, doorwayProgress) => renderAbout.draw(doorwayProgress) },
   { section: work, stage: workStage, draw: (scene, y) => updateWork(sceneProgress(scene, y)) },
@@ -398,6 +407,11 @@ function refreshScenes() {
   previousReel = -1;
   if (!reducedMotion.matches) measureScrollScenes();
   if (reducedMotion.matches) {
+    previousHero = -1;
+    studio.classList.remove('flight-in-progress');
+    studio.style.removeProperty('--hero-progress');
+    pauseSculpture?.(false);
+    heroFlight.reset();
     drawGitHubCalendar?.(1);
     renderAbout.draw(1, false);
     renderJourney.draw(false);
