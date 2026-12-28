@@ -18,6 +18,12 @@ export function mountProjectViewer(projects) {
   let currentIndex = 0;
   let opener;
 
+  function openProject(index, trigger) {
+    opener = trigger;
+    showProject(index);
+    viewer.showModal();
+  }
+
   function showProject(index) {
     currentIndex = (index + projects.length) % projects.length;
     const project = projects[currentIndex];
@@ -52,11 +58,7 @@ export function mountProjectViewer(projects) {
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-label', 'View project: ' + project.querySelector('h3').textContent);
     button.textContent = 'View project ↗';
-    button.addEventListener('click', () => {
-      opener = button;
-      showProject(index);
-      viewer.showModal();
-    });
+    button.addEventListener('click', () => openProject(index, button));
     fallback.hidden = true;
     fallback.after(button);
   });
@@ -77,4 +79,6 @@ export function mountProjectViewer(projects) {
   viewer.addEventListener('close', () => {
     opener?.focus({ preventScroll: true });
   });
+
+  return openProject;
 }

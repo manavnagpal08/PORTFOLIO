@@ -1,6 +1,7 @@
 import { mountProjectViewer } from './project-viewer.js';
 import { mountNavigation } from './navigation.js';
 import { mountHeroFlight } from './hero-flight.js';
+import { mountFlightProjects } from './flight-projects.js';
 import { mountAbout, mountClosing, mountJourney, mountRecognition, mountSceneTransitions, mountToolkit } from './chapters-motion.js';
 
 const canvas = document.querySelector('#sculpture');
@@ -68,7 +69,6 @@ door.addEventListener('click', (event) => {
 
 const studio = document.querySelector('.hero-studio');
 const heroScene = studio.closest('.hero');
-const heroFlight = mountHeroFlight(heroScene, studio, reducedMotion);
 studio.addEventListener('pointermove', (event) => {
   if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
   const bounds = studio.getBoundingClientRect();
@@ -82,7 +82,14 @@ studio.addEventListener('pointerleave', () => {
 
 const reel = document.querySelector('.project-reel');
 const projects = [...reel.querySelectorAll('.project')];
-mountProjectViewer(projects);
+const openFeatured = mountProjectViewer(projects);
+const drawFlightProjects = mountFlightProjects(heroScene, projects, openFeatured, (progress) => {
+  const section = heroScene.closest('.feature');
+  const start = section.getBoundingClientRect().top + window.scrollY - stickyTop;
+  const distance = section.offsetHeight - heroScene.offsetHeight;
+  window.scrollTo({ top: start + progress * distance, behavior: 'smooth' });
+});
+const heroFlight = mountHeroFlight(heroScene, studio, reducedMotion, drawFlightProjects);
 const reelControls = document.querySelector('.reel-controls');
 const reelChapters = reelControls.querySelector('.reel-chapters');
 const reelCount = document.querySelector('#reel-count');

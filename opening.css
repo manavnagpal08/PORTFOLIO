@@ -170,7 +170,7 @@
 }
 
 .scroll-scenes .feature {
-  --flight-travel: clamp(460px, 84svh, 830px);
+  --flight-travel: clamp(1280px, 186svh, 1850px);
   background-color: #0c1012;
   background-repeat: no-repeat;
   background-size: 100% calc(100% - var(--flight-travel));
@@ -217,20 +217,33 @@
   left: 57%;
   top: 43%;
   translate: -50% -50%;
-  width: clamp(148px, 30vw, 410px);
-  aspect-ratio: 1.7;
+  width: clamp(180px, 29vw, 420px);
+  aspect-ratio: 1.65;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: 8px;
-  padding: 9px;
+  padding: clamp(5px, .65vw, 9px);
   border: 1px solid #83b9a1;
   border-radius: 9px;
   background: #172622;
   box-shadow: 0 16px 40px #050a08c2;
   color: #d9f5e5;
-  font: 500 clamp(9px, 1.05vw, 13px) var(--mono);
+  text-align: left;
+  font: 600 clamp(12px, 1.45vw, 20px) "DM Sans", sans-serif;
   opacity: 0;
+  cursor: pointer;
+  pointer-events: none;
 }
+.flight-panel[hidden] { display: none; }
+.flight-panel.is-clickable { pointer-events: auto; }
+.flight-panel[tabindex="0"] { border-color: #bcecd5; }
+.flight-panel:is(:hover, :focus-visible) { border-color: #deffed; }
+.flight-panel-art { overflow: hidden; min-height: 0; border-radius: 4px; }
+.flight-panel-art .project-visual { height: 100%; aspect-ratio: unset; }
+.flight-panel-art .project-illustration { inset: 12%; }
+.flight-panel-label { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.flight-panel-label strong { line-height: 1.14; overflow-wrap: anywhere; }
+.flight-panel-label > span { flex-shrink: 0; }
 .flight-panel img {
   width: 100%;
   height: 100%;
@@ -239,24 +252,59 @@
   border-radius: 4px;
   background: #deebe4;
 }
-.flight-panel .hero-screen-sutra { background: #294d40; color: #e6f5ec; }
-.flight-telemetry {
-  display: flex;
-  align-items: end;
-  justify-content: space-evenly;
-  gap: 5px;
-  padding: 12px;
-  border-radius: 5px;
-  background: repeating-linear-gradient(0deg, #1b3a31 0 13px, #234a3d 14px 15px);
+.flight-panel-type {
+  display: grid;
+  align-items: center;
+  padding-inline: 8%;
+  overflow-wrap: anywhere;
+  background:
+    radial-gradient(circle at 86% 55%, #d6f9e628 0 12%, transparent 12.5% 20%, #d6f9e62e 20.5% 21%, transparent 21.5% 30%, #d6f9e623 30.5% 31%, transparent 31.5%),
+    linear-gradient(135deg, hsl(var(--panel-hue) 41% 18%), hsl(var(--panel-hue) 38% 36%));
+  color: #effaf3;
+  font: 600 clamp(22px, 4vw, 57px)/1 var(--heading);
 }
-.flight-telemetry i { flex: 1; height: 38%; border-radius: 3px 3px 0 0; background: #81ba9d; }
-.flight-telemetry i:nth-child(2n) { height: 65%; }
-.flight-telemetry i:nth-child(3n) { height: 84%; background: #b8e8d0; }
+.hero-copy { position: relative; }
+.scroll-scenes .hero-copy { min-height: 140px; }
+.flight-console { position: absolute; inset: 0 auto auto 0; width: min(100%, 365px); }
+.is-project-flight .hero-signature { opacity: 0; }
+.is-project-flight .hero-studio { pointer-events: none; }
+.is-project-flight .hero-content { pointer-events: none; }
+.is-project-flight .hero-content :is(a, select) { pointer-events: auto; }
+.flight-console-top { display: flex; align-items: center; gap: 12px; }
+.flight-count { color: var(--opening-accent); font: 500 12px var(--mono); white-space: nowrap; }
+.flight-jump select {
+  max-width: 175px;
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 1px solid #5b7a6c;
+  border-radius: 6px;
+  background: #192520;
+  color: #ecf9f2;
+  font: 600 13px "DM Sans", sans-serif;
+}
+.flight-title { margin-block: 12px 9px; font-size: clamp(29px, 4vw, 64px); overflow-wrap: anywhere; }
+.flight-stack { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 0; list-style: none; }
+.flight-stack li {
+  padding: 3px 6px;
+  border: 1px solid #4b695e;
+  border-radius: 5px;
+  background: #14231e;
+  color: #d0efe0;
+  font: 400 10px/1.4 var(--mono);
+}
+.flight-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hero-studio.flight-in-progress :is(.hero-screen, .stage-orbit) { animation-play-state: paused; }
 @media (max-width: 760px) {
-  .scroll-scenes .feature { --flight-travel: clamp(430px, 76svh, 660px); }
+  .scroll-scenes .feature { --flight-travel: clamp(1100px, 169svh, 1450px); }
   .hero-flight { perspective-origin: 50% 34%; }
-  .flight-panel { left: 50%; top: 34%; }
+  .flight-panel { left: 50%; top: 34%; width: clamp(150px, 53vw, 235px); }
+  .flight-title { margin-block: 7px 5px; line-height: .97; }
+  .flight-jump select { font-size: 16px; }
+}
+@media (min-width: 550px) and (max-height: 510px) {
+  .flight-console { width: 92%; }
+  .flight-title { font-size: 28px; }
+  .flight-panel { left: 66%; top: 43%; width: clamp(154px, 29vw, 280px); }
 }
 @media (max-width: 400px) and (max-height: 640px) {
   .scroll-scenes .feature .hero-studio { height: clamp(190px, 39svh, 238px); }

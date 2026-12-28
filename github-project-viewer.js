@@ -1,6 +1,7 @@
 const catalogUrl = new URL('./portfolio-assets/github-project-notes.json', import.meta.url);
 const missingOverview = 'A project overview isn’t available here. Open the repository on GitHub to explore the source files.';
 let notes;
+let openGitHubProject;
 
 export function loadProjectNotes() {
   notes ??= fetch(catalogUrl, { signal: AbortSignal.timeout(4500) })
@@ -44,6 +45,7 @@ function readmeOverview(markdown) {
 }
 
 export function mountGitHubProjectViewer(account) {
+  if (openGitHubProject) return openGitHubProject;
   const dialog = document.querySelector('#repo-viewer');
   if (typeof dialog?.showModal !== 'function') return null;
 
@@ -125,7 +127,7 @@ export function mountGitHubProjectViewer(account) {
     focusTarget?.focus({ preventScroll: true });
   });
 
-  return async (repo, trigger) => {
+  openGitHubProject = async (repo, trigger) => {
     if (dialog.open) return;
     opener = trigger;
     request = new AbortController();
@@ -133,7 +135,7 @@ export function mountGitHubProjectViewer(account) {
     const languages = repo.language ? [repo.language] : [];
     title.textContent = repo.name;
     name.textContent = account + '/' + repo.name;
-    repository.href = trigger.href;
+    repository.href = 'https://github.com/' + account + '/' + encodeURIComponent(repo.name);
     description.textContent = repo.description || 'Looking up the project overview…';
     paintStack([], languages);
     paintDemo(repo.homepage);
@@ -151,4 +153,5 @@ export function mountGitHubProjectViewer(account) {
     if (!overview) overview = await fetchReadme(repo.name, signal).catch(() => '');
     if (!signal.aborted) description.textContent = overview || missingOverview;
   };
+  return openGitHubProject;
 }

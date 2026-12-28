@@ -3,14 +3,6 @@ const ease = (value) => value * value * (3 - 2 * value);
 const range = (value, start, end) => limit((value - start) / (end - start));
 const dotColumns = (compact) => compact ? 27 : 47;
 
-const flightPaths = [
-  { start: .24, side: -1, altitude: -.20 },
-  { start: .35, side: 1, altitude: .19 },
-  { start: .46, side: -1, altitude: .25 },
-  { start: .57, side: 1, altitude: -.27 },
-  { start: .68, side: -1, altitude: -.08 },
-];
-
 function portraitDots(image, width, height, compact) {
   const columns = dotColumns(compact);
   const rows = Math.round(columns * height / width);
@@ -52,7 +44,7 @@ function portraitDots(image, width, height, compact) {
   return palette;
 }
 
-export function mountHeroFlight(hero, studio, reducedMotion) {
+export function mountHeroFlight(hero, studio, reducedMotion, drawProjects) {
   const photo = studio.querySelector('.hero-portrait img');
   const canvas = studio.querySelector('.portrait-particles');
   const context = canvas.getContext('2d');
@@ -60,8 +52,6 @@ export function mountHeroFlight(hero, studio, reducedMotion) {
   const sculpture = studio.querySelector('#sculpture');
   const flight = hero.querySelector('.hero-flight');
   const trails = flight.querySelector('.flight-trails');
-  const intro = [...hero.querySelectorAll('.hero-content > :is(.eyebrow, h1, .hero-intro)')];
-  const panels = [...flight.querySelectorAll('.flight-panel')];
   let geometry;
   let dots;
   let progress = 0;
@@ -73,7 +63,7 @@ export function mountHeroFlight(hero, studio, reducedMotion) {
     progress = value;
     if (!geometry || value === lastProgress) return;
     lastProgress = value;
-    const { width, height, compact, photoWidth, photoHeight, canvasWidth, canvasHeight } = geometry;
+    const { compact, photoWidth, photoHeight, canvasWidth, canvasHeight } = geometry;
     const photoBlend = dots?.size ? ease(range(value, .07, .28)) : 0;
     photo.style.opacity = photoBlend ? (1 - photoBlend).toFixed(3) : '';
     const original = 1 - ease(range(value, .16, .41));
@@ -81,27 +71,10 @@ export function mountHeroFlight(hero, studio, reducedMotion) {
     sculpture.style.opacity = original < 1 ? (original * .24).toFixed(3) : '';
 
     const trailOpacity = ease(range(value, .23, .47)) * (1 - ease(range(value, .78, 1)));
-    const textOpacity = 1 - ease(range(value, .23, .52)) * .93;
-    for (const element of intro) element.style.opacity = textOpacity < 1 ? textOpacity.toFixed(3) : '';
     trails.style.opacity = trailOpacity.toFixed(3);
     if (trailOpacity > 0) trails.style.transform = 'scale(' + (.82 + value * .72).toFixed(3) + ')';
 
-    for (const [index, panel] of panels.entries()) {
-      const path = flightPaths[index];
-      const phase = range(value, path.start, path.start + .30);
-      const opacity = ease(range(phase, 0, .2)) * (1 - ease(range(phase, .72, 1)));
-      if (!opacity) {
-        if (panel.style.opacity !== '0') panel.style.opacity = '0';
-        continue;
-      }
-      const distance = phase ** 1.7;
-      const x = path.side * width * (.035 + phase ** 3 * .66);
-      const y = height * path.altitude * (.43 + distance * .85);
-      const z = compact ? -320 + distance * 630 : -520 + distance * 1030;
-      panel.style.opacity = opacity.toFixed(3);
-      panel.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) +
-        'px) rotateY(' + (-path.side * (18 + phase * 24)).toFixed(1) + 'deg) rotateZ(' + (path.side * 9) + 'deg)';
-    }
+    drawProjects(value, geometry);
 
     const dotOpacity = photoBlend * (1 - ease(range(value, .55, .93)));
     if (!dotOpacity) {

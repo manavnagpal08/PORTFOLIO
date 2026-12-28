@@ -55,18 +55,28 @@
             <canvas class="portrait-particles" aria-hidden="true"></canvas>
           </figure>
         </div>
-        <div class="hero-flight" aria-hidden="true" inert>
+        <div class="hero-flight" role="region" aria-label="Flying project cards">
           <div class="flight-trails"></div>
-          <div class="flight-panel"><img src="portfolio-assets/screener.webp" alt="" decoding="async"><span>ScreenerPro</span></div>
-          <div class="flight-panel"><div class="hero-screen-sutra"><b>SUTRA AI</b><i></i><i></i></div><span>Logistics intelligence</span></div>
-          <div class="flight-panel"><img src="portfolio-assets/truthshield.webp" alt="" decoding="async"><span>Truth Shield</span></div>
-          <div class="flight-panel"><img src="portfolio-assets/clearcrowd.webp" alt="" loading="lazy" decoding="async"><span>ClearCrowd AI</span></div>
-          <div class="flight-panel"><div class="flight-telemetry"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>VYOM AI</span></div>
         </div>
         <div class="hero-content">
-          <p class="eyebrow"><span class="signal"></span> AI engineer &amp; full-stack developer</p>
-          <h1 id="hero-title">Manav <em>Nagpal</em></h1>
-          <p class="hero-intro">I build AI agents, computer vision systems, and full-stack applications.</p>
+          <div class="hero-copy">
+            <div class="hero-signature">
+              <p class="eyebrow"><span class="signal"></span> AI engineer &amp; full-stack developer</p>
+              <h1 id="hero-title">Manav <em>Nagpal</em></h1>
+              <p class="hero-intro">I build AI agents, computer vision systems, and full-stack applications.</p>
+            </div>
+            <div class="flight-console" hidden>
+              <div class="flight-console-top">
+                <span class="flight-count"></span>
+                <label class="flight-jump">
+                  <span class="flight-sr-only">Jump to a project</span>
+                  <select><option value="">All projects</option></select>
+                </label>
+              </div>
+              <h2 class="flight-title"></h2>
+              <ul class="flight-stack" aria-label="Tech stack"></ul>
+            </div>
+          </div>
           <div class="actions">
             <a class="button primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
             <a class="button secondary" href="#contact">Get in touch</a>

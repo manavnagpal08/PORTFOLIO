@@ -1,6 +1,6 @@
 import { loadProjectNotes, mountGitHubProjectViewer } from './github-project-viewer.js';
+import { githubAccount as account, selectedProjects, loadSavedGitHub } from './project-selection.js';
 
-const account = 'manavnagpal08';
 const gitHub = 'https://github.com/' + account;
 const reposURL = 'https://api.github.com/users/' + account + '/repos?type=owner&sort=pushed&per_page=100';
 const calendarURL = 'https://github-contributions-api.jogruber.de/v4/' + account + '?y=last';
@@ -9,11 +9,6 @@ const months = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' }
 const dates = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
 const names = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 const unspecifiedLanguage = 'no-language';
-const selectedProjects = new Set([
-  'Smart-Store-Intelligence', 'blanket-run', 'campaigniq-marketing-intelligence', 'churn',
-  'razor-pay', 'openswarm', 'dell-final', 'patranet-document-processing', 'rakshatantra-monitoring-platform',
-  'CLEAR-CROWD', 'ScreenerPro', 'screenerpro-campus-talent-os',
-]);
 
 async function readJSON(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(6500) });
@@ -223,8 +218,6 @@ function mountRepositoryList(section) {
 export function mountGitHubWork(section, requestSceneUpdate) {
   const calendarStatus = section.querySelector('#github-calendar-status');
   const showRepos = mountRepositoryList(section);
-  let snapshot;
-  const savedData = () => snapshot ??= readJSON(new URL('./portfolio-assets/github-snapshot.json', import.meta.url));
   let rows = [];
   let lastProgress;
 
@@ -242,7 +235,7 @@ export function mountGitHubWork(section, requestSceneUpdate) {
       calendarStatus.textContent = 'Synced from GitHub’s public profile';
     } catch {
       try {
-        const { data } = await savedData();
+        const data = await loadSavedGitHub();
         renderCalendar(data.contributions);
         calendarStatus.textContent = 'Saved activity · ' + dates.format(new Date(data.capturedAt));
       } catch {
@@ -254,7 +247,7 @@ export function mountGitHubWork(section, requestSceneUpdate) {
   async function loadRepositories() {
     let finished = false;
     const projectNotes = loadProjectNotes();
-    Promise.all([savedData(), projectNotes]).then(([{ data }, catalog]) => {
+    Promise.all([loadSavedGitHub(), projectNotes]).then(([data, catalog]) => {
       if (!finished) showRepos(data.repositories, 'Checking GitHub for updates', catalog);
     }).catch(() => {});
     try {
@@ -264,7 +257,7 @@ export function mountGitHubWork(section, requestSceneUpdate) {
     } catch {
       finished = true;
       try {
-        const { data } = await savedData();
+        const data = await loadSavedGitHub();
         showRepos(data.repositories, 'Saved list · ' + dates.format(new Date(data.capturedAt)), await projectNotes);
       } catch {
         // Keep the GitHub repositories link available if neither source loads.
