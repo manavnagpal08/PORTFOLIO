@@ -4,6 +4,8 @@ import { loadProjectNotes, mountGitHubProjectViewer } from './github-project-vie
 export const flightStart = .23;
 export const flightEnd = .89;
 const limit = (value) => Math.min(1, Math.max(0, value));
+const smooth = (value) => value * value * (3 - 2 * value);
+const phase = (value, start, end) => smooth(limit((value - start) / (end - start)));
 const paths = [-.15, .12, .25, -.24, -.06, .28, -.28];
 
 export function mountFlightProjects(hero, projects, openFeatured, seek) {
@@ -17,7 +19,7 @@ export function mountFlightProjects(hero, projects, openFeatured, seek) {
   const items = projects.map((project, index) => ({
     title: project.querySelector('h3').textContent.trim(),
     technologies: project.dataset.stack.split(',').map((tech) => tech.trim()),
-    visual: project.querySelector('.project-visual'),
+    screenshot: project.id.replace(/^project-/, ''),
     open: (trigger) => {
       if (openFeatured) openFeatured(index, trigger);
       else location.hash = project.id;
@@ -28,8 +30,7 @@ export function mountFlightProjects(hero, projects, openFeatured, seek) {
     items.push({
       title: selection.title,
       technologies: [],
-      artwork: selection.artwork,
-      cover: selection.cover,
+      screenshot: selection.screenshot,
       repo: { name },
       open(trigger) {
         if (openRepository) openRepository(this.repo, trigger);
@@ -42,7 +43,7 @@ export function mountFlightProjects(hero, projects, openFeatured, seek) {
   let current = -1;
   let loadingExtras = false;
 
-  function buildCard(item, index) {
+  function buildCard(item) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'flight-panel';
@@ -52,20 +53,12 @@ export function mountFlightProjects(hero, projects, openFeatured, seek) {
     const art = document.createElement('span');
     art.className = 'flight-panel-art';
     art.setAttribute('aria-hidden', 'true');
-    if (item.visual) {
-      art.append(item.visual.cloneNode(true));
-    } else if (item.artwork) {
-      const image = new Image();
-      image.alt = '';
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.src = item.artwork;
-      art.append(image);
-    } else {
-      art.classList.add('flight-panel-type');
-      art.style.setProperty('--panel-hue', String((index * 44 + 133) % 360));
-      art.textContent = item.cover || item.title;
-    }
+    const image = new Image(800, 496);
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.src = new URL('./portfolio-assets/flight/' + item.screenshot + '.webp', import.meta.url).href;
+    art.append(image);
     const label = document.createElement('span');
     label.className = 'flight-panel-label';
     const name = document.createElement('strong');
@@ -113,7 +106,11 @@ export function mountFlightProjects(hero, projects, openFeatured, seek) {
   return (progress, { width, height, compact }) => {
     if (progress > .03) loadExtras();
     const opacity = limit((progress - .15) / .08) * (1 - limit((progress - .94) / .06));
-    const playhead = limit((progress - flightStart) / (flightEnd - flightStart)) * (items.length - 1);
+    const timeline = limit((progress - flightStart) / (flightEnd - flightStart)) * (items.length - 1);
+    const beat = Math.floor(timeline);
+    const local = timeline - beat;
+    const playhead = beat + phase(local, .25, .96);
+    const spotlight = phase(local, 0, .25) * (1 - phase(local, .44, .96));
     const active = opacity > .16 ? Math.round(playhead) : -1;
     if (active !== current) {
       if (current >= 0) cards[current].tabIndex = -1;
@@ -142,7 +139,10 @@ export function mountFlightProjects(hero, projects, openFeatured, seek) {
         const side = index % 2 === 0 ? -1 : 1;
         const x = side * width * (outgoing ? distance ** 1.5 * .43 : distance / (distance + .62) * .46);
         const y = height * paths[index % paths.length] * limit(distance * .93) * (compact ? .54 : 1);
-        const z = outgoing ? distance * 195 : -distance * (compact ? 178 : 204);
+        const depth = outgoing ? distance * 185 : -distance * (compact ? 205 : 235);
+        const foreground = 1 - smooth(limit(distance / .9));
+        const z = depth + foreground * (compact ? 50 : 91) +
+          (index === beat ? spotlight * (compact ? 49 : 84) : 0);
         const angle = -side * Math.min(distance * 20, 39);
         const card = cards[index];
         card.hidden = false;

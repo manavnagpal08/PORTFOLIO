@@ -3,17 +3,17 @@ export const githubAccount = 'manavnagpal08';
 // A featured entry already has a card in the project reel.
 export const selectedProjects = new Map([
   ['Smart-Store-Intelligence', { featured: true }],
-  ['blanket-run', { title: 'RELAY · The Blanket Run', cover: 'RELAY' }],
-  ['campaigniq-marketing-intelligence', { title: 'HackerRank Orchestrate', cover: 'CampaignIQ' }],
-  ['churn', { title: 'CHURN//ZERO', cover: 'CHURN//ZERO' }],
-  ['razor-pay', { title: 'BuyFlow', cover: 'BuyFlow' }],
-  ['openswarm', { title: 'VEILON', cover: 'VEILON' }],
+  ['blanket-run', { title: 'RELAY · The Blanket Run', screenshot: 'relay' }],
+  ['campaigniq-marketing-intelligence', { title: 'HackerRank Orchestrate', screenshot: 'campaigniq' }],
+  ['churn', { title: 'CHURN//ZERO', screenshot: 'churn' }],
+  ['razor-pay', { title: 'BuyFlow', screenshot: 'buyflow' }],
+  ['openswarm', { title: 'VEILON', screenshot: 'veilon' }],
   ['dell-final', { featured: true }],
   ['patranet-document-processing', { featured: true }],
   ['rakshatantra-monitoring-platform', { featured: true }],
-  ['CLEAR-CROWD', { title: 'ClearCrowd AI', artwork: 'portfolio-assets/clearcrowd.webp' }],
+  ['CLEAR-CROWD', { title: 'ClearCrowd AI', screenshot: 'clearcrowd' }],
   ['ScreenerPro', { featured: true }],
-  ['screenerpro-campus-talent-os', { title: 'ScreenerPro Campus TalentOS', cover: 'TalentOS' }],
+  ['screenerpro-campus-talent-os', { title: 'ScreenerPro Campus TalentOS', screenshot: 'talent-os' }],
 ]);
 
 let savedGitHub;

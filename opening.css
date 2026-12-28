@@ -239,29 +239,16 @@
 .flight-panel[tabindex="0"] { border-color: #bcecd5; }
 .flight-panel:is(:hover, :focus-visible) { border-color: #deffed; }
 .flight-panel-art { overflow: hidden; min-height: 0; border-radius: 4px; }
-.flight-panel-art .project-visual { height: 100%; aspect-ratio: unset; }
-.flight-panel-art .project-illustration { inset: 12%; }
 .flight-panel-label { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
 .flight-panel-label strong { line-height: 1.14; overflow-wrap: anywhere; }
 .flight-panel-label > span { flex-shrink: 0; }
 .flight-panel img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 7px;
+  object-fit: cover;
+  object-position: center top;
   border-radius: 4px;
-  background: #deebe4;
-}
-.flight-panel-type {
-  display: grid;
-  align-items: center;
-  padding-inline: 8%;
-  overflow-wrap: anywhere;
-  background:
-    radial-gradient(circle at 86% 55%, #d6f9e628 0 12%, transparent 12.5% 20%, #d6f9e62e 20.5% 21%, transparent 21.5% 30%, #d6f9e623 30.5% 31%, transparent 31.5%),
-    linear-gradient(135deg, hsl(var(--panel-hue) 41% 18%), hsl(var(--panel-hue) 38% 36%));
-  color: #effaf3;
-  font: 600 clamp(22px, 4vw, 57px)/1 var(--heading);
+  background: #182621;
 }
 .hero-copy { position: relative; }
 .scroll-scenes .hero-copy { min-height: 140px; }
