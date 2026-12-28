@@ -1,6 +1,7 @@
 const limit = (value) => Math.min(1, Math.max(0, value));
 const ease = (value) => value * value * (3 - 2 * value);
 const range = (value, start, end) => limit((value - start) / (end - start));
+const dotColumns = (compact) => compact ? 27 : 47;
 
 const flightPaths = [
   { start: .24, side: -1, altitude: -.20 },
@@ -11,7 +12,7 @@ const flightPaths = [
 ];
 
 function portraitDots(image, width, height, compact) {
-  const columns = compact ? 31 : 47;
+  const columns = dotColumns(compact);
   const rows = Math.round(columns * height / width);
   const sample = document.createElement('canvas');
   sample.width = columns;
@@ -24,6 +25,7 @@ function portraitDots(image, width, height, compact) {
   context.drawImage(image, (columns - imageWidth) / 2, (rows - imageHeight) * .22, imageWidth, imageHeight);
   const { data } = context.getImageData(0, 0, columns, rows);
   const palette = new Map();
+  const colorStep = compact ? 34 : 19;
 
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < columns; x++) {
@@ -35,7 +37,7 @@ function portraitDots(image, width, height, compact) {
       const light = (data[pixel] + data[pixel + 1] + data[pixel + 2]) / 3;
       const color = [0, 1, 2].map((channel) => {
         const value = light * .23 + data[pixel + channel] * .77;
-        return Math.min(255, Math.round(value / 19) * 19 + 8);
+        return Math.min(255, Math.round(value / colorStep) * colorStep + 8);
       }).join(',');
       if (!palette.has(color)) palette.set(color, []);
       palette.get(color).push({
@@ -65,6 +67,7 @@ export function mountHeroFlight(hero, studio, reducedMotion) {
   let progress = 0;
   let lastProgress = -1;
   let particleFrame = false;
+  let lastBurst = -1;
 
   function draw(value) {
     progress = value;
@@ -106,16 +109,20 @@ export function mountHeroFlight(hero, studio, reducedMotion) {
         context.clearRect(0, 0, canvasWidth, canvasHeight);
         canvas.style.opacity = '';
         particleFrame = false;
+        lastBurst = -1;
       }
       return;
     }
 
-    const burst = range(value, .12, .90) ** 1.42;
-    const size = photoWidth / (compact ? 31 : 47);
+    const phase = range(value, .12, .90);
+    const burst = (compact ? Math.round(phase * 46) / 46 : phase) ** 1.42;
+    canvas.style.opacity = dotOpacity.toFixed(3);
+    if (particleFrame && burst === lastBurst) return;
+    lastBurst = burst;
+    const size = photoWidth / dotColumns(compact);
     const originX = (canvasWidth - photoWidth) / 2;
     const originY = (canvasHeight - photoHeight) / 2;
     context.clearRect(0, 0, canvasWidth, canvasHeight);
-    canvas.style.opacity = dotOpacity.toFixed(3);
     for (const [color, group] of dots) {
       context.fillStyle = 'rgb(' + color + ')';
       context.beginPath();
@@ -144,7 +151,7 @@ export function mountHeroFlight(hero, studio, reducedMotion) {
       geometry.compact !== compact || (!dots && photo.naturalWidth);
     geometry = { width, height, photoWidth, photoHeight, canvasWidth, canvasHeight, compact };
     if (context) {
-      const density = Math.min(devicePixelRatio, compact ? 1 : 1.25);
+      const density = Math.min(devicePixelRatio, compact ? .82 : 1.25);
       const pixelsWide = Math.round(canvasWidth * density);
       const pixelsHigh = Math.round(canvasHeight * density);
       if (canvas.width !== pixelsWide || canvas.height !== pixelsHigh) {
@@ -161,6 +168,7 @@ export function mountHeroFlight(hero, studio, reducedMotion) {
       }
     }
     lastProgress = -1;
+    lastBurst = -1;
     draw(progress);
   }
 
