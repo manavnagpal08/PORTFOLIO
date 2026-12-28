@@ -10,9 +10,9 @@ const dates = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UT
 const names = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 const unspecifiedLanguage = 'no-language';
 const selectedProjects = new Set([
-  'Smart-Store-Intelligence', 'blanket-run', 'Hacker-rank-orchestarte-', 'churn',
-  'razor-pay', 'openswarm', 'dell-final', 'PATRANET-FINAL', 'hack-2rasksatantra',
-  'CLEAR-CROWD', 'ScreenerPro', 'candi-flutter',
+  'Smart-Store-Intelligence', 'blanket-run', 'campaigniq-marketing-intelligence', 'churn',
+  'razor-pay', 'openswarm', 'dell-final', 'patranet-document-processing', 'rakshatantra-monitoring-platform',
+  'CLEAR-CROWD', 'ScreenerPro', 'screenerpro-campus-talent-os',
 ]);
 
 async function readJSON(url) {
